@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#72c6ff">
-<title>🐰 콕콕 젓가락 대모험 v2.0</title>
+<title>🐰 콕콕 젓가락 대모험 v2.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -55,7 +55,7 @@ button, select, input { font: inherit; color: var(--ink); }
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(265px, 29vw, 355px);
+  grid-template-columns: minmax(0, 1fr) clamp(275px, 30vw, 370px);
   grid-template-rows: auto minmax(0, 1fr);
   gap: 12px;
   padding: 12px;
@@ -392,7 +392,10 @@ button:active:not(:disabled) {
 }
 
 button:disabled { opacity: 0.45; cursor: not-allowed; }
-button:focus-visible, select:focus-visible { outline: 4px solid var(--grape); outline-offset: 2px; }
+button:focus-visible, select:focus-visible, input[type="range"]:focus-visible {
+  outline: 4px solid var(--grape);
+  outline-offset: 2px;
+}
 
 .btn-cam {
   background: var(--mint);
@@ -431,6 +434,101 @@ select {
   padding: 8px 10px;
   background: #fff;
   font-size: 16px;
+  cursor: pointer;
+}
+
+/* 사운드 & 볼륨 1~10단계 조절 UI */
+.vol-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vol-item {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+
+.vol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.vol-toggle {
+  padding: 4px 10px;
+  font-size: 14.5px;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--ink);
+  background: #e6fcf5;
+}
+
+.vol-toggle.off {
+  background: #f1f3f5;
+  color: #868e96;
+}
+
+.vol-badge {
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 14px;
+  min-width: 58px;
+  text-align: center;
+}
+
+.vol-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vol-step-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 16px;
+  box-shadow: 0 2px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+input[type="range"].vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: #e9ecef;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="range"].vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--grape);
+  border: 2.5px solid var(--ink);
+  cursor: pointer;
+}
+
+input[type="range"].vol-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--grape);
+  border: 2.5px solid var(--ink);
   cursor: pointer;
 }
 
@@ -614,7 +712,7 @@ li.ok {
     max-width: 100vw;
     height: 100vh;
     height: 100dvh;
-    grid-template-columns: minmax(0, 1fr) clamp(265px, 29vw, 355px);
+    grid-template-columns: minmax(0, 1fr) clamp(275px, 30vw, 370px);
     grid-template-rows: auto minmax(0, 1fr);
   }
   .cam, body.mode-landscape .cam {
@@ -631,7 +729,7 @@ li.ok {
 <body>
 <div class="app">
   <header>
-    <h1>🐰 콕콕 젓가락 대모험 <span class="badge-ver">v2.0</span></h1>
+    <h1>🐰 콕콕 젓가락 대모험 <span class="badge-ver">v2.1</span></h1>
     <div class="header-chips">
       <span class="chip">⭐ <span id="score">0</span>점</span>
       <span class="chip timer" id="tchip">⏱ <span id="time">01:00</span></span>
@@ -699,6 +797,43 @@ li.ok {
       <div class="detected-pills" id="pills"></div>
     </div>
 
+    <!-- 코멘트 및 배경음악 1~10단계 볼륨 조절 카드 -->
+    <div class="card">
+      <h3>🔊 소리·볼륨 조절 (1~10단계)</h3>
+      <div class="vol-group">
+        <div class="vol-item">
+          <div class="vol-head">
+            <button type="button" class="vol-toggle" id="voiceB">🗣️ 코멘트 켜짐</button>
+            <span class="vol-badge" id="voiceVolLbl">8단계</span>
+          </div>
+          <div class="vol-slider-row">
+            <button type="button" class="vol-step-btn" id="voiceDown" aria-label="코멘트 볼륨 낮추기">−</button>
+            <input type="range" class="vol-range" id="voiceVol" min="1" max="10" step="1" value="8" aria-label="코멘트 볼륨 1에서 10단계">
+            <button type="button" class="vol-step-btn" id="voiceUp" aria-label="코멘트 볼륨 높이기">+</button>
+          </div>
+        </div>
+
+        <div class="vol-item">
+          <div class="vol-head">
+            <button type="button" class="vol-toggle" id="bgmB">🎵 배경음악 켜짐</button>
+            <span class="vol-badge" id="bgmVolLbl">4단계</span>
+          </div>
+          <div class="vol-slider-row">
+            <button type="button" class="vol-step-btn" id="bgmDown" aria-label="배경음악 볼륨 낮추기">−</button>
+            <input type="range" class="vol-range" id="bgmVol" min="1" max="10" step="1" value="4" aria-label="배경음악 볼륨 1에서 10단계">
+            <button type="button" class="vol-step-btn" id="bgmUp" aria-label="배경음악 볼륨 높이기">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🚀 들어올리기 &amp; 6점 젓가락 인식</h3>
+      <div class="mini" id="dotInfo">🔍 젓가락 양쪽 끝 6개 점 마커 탐색 중</div>
+      <div class="mini" id="st" style="margin-top:4px">준비하고 있어요</div>
+      <div class="bar mint" style="margin-top:6px"><div id="gbar"></div></div>
+    </div>
+
     <div class="card">
       <h3>🥢 올바른 젓가락 사용법</h3>
       <ul>
@@ -712,16 +847,6 @@ li.ok {
       <button class="btn-guide" id="openGuide">📖 올바른 젓가락 사용법 보기</button>
     </div>
 
-    <div class="card">
-      <h3>🚀 들어올리기 게이지</h3>
-      <div class="mini" id="st">준비하고 있어요</div>
-      <div class="bar mint" style="margin-top:6px"><div id="gbar"></div></div>
-    </div>
-
-    <div class="row">
-      <button id="voiceB">🔊 음성 켜짐</button>
-      <button id="bgmB">🎵 음악 켜짐</button>
-    </div>
     <div class="row">
       <button id="mirrorB">🪞 좌우 반전</button>
       <button id="retry">🔄 AI 다시</button>
@@ -742,9 +867,9 @@ li.ok {
         </select>
       </label>
       <div class="mini">
-        • 교정용·일반 젓가락 모두 엄지·검지·중지 손가락 끝 경계선에서 시작해 가늘어지는 두 갈래 쐐기(테이퍼) 윤곽을 추적해 젓가락 끝 형태와 실제 오므라듦을 정밀 인식합니다.<br>
-        • 게임 중에는 경쾌한 배경 음악이 안내 멘트보다 작은 소리로 재생되며, 상단/우측 설정 버튼으로 언제든 켜고 끌 수 있습니다.<br>
-        • 연속 성공 시 토끼 선생님의 특별 칭찬 멘트가 함께 나옵니다.<br>
+        • <b>양쪽 끝 6개 점 마커 정밀 인식:</b> 젓가락 양쪽 끝단 표면에 일렬로 배치된 3개씩 총 6개의 검은 점 마커를 추출하고 양쪽 점 그룹 사이의 거리를 실시간 환산하여 개폐 움직임을 파악합니다.<br>
+        • <b>음식 색상 면적 기반 들어올리기 환산:</b> 목표 색상 음식을 집은 뒤 카메라 쪽으로 들어 올릴 때 증가하는 화면 내 색상 픽셀 면적 비율을 환산하여 성공을 판정합니다.<br>
+        • <b>멘트 완료 후 다음 미션 전환:</b> 성공 여부와 칭찬 음성 멘트가 완전히 끝난 뒤 다음 미션이 자동으로 안내됩니다.<br>
         • 영상은 기기 내부에서만 분석되며 외부로 전송·저장되지 않아요.
       </div>
       <div id="log"></div>
@@ -839,35 +964,48 @@ const COL = {
 };
 const KEYS = Object.keys(COL);
 
-let FW = 240, FH = 135, W = 640, H = 360;
-let mask, edgeBuf, lumBuf;
+// 6개 검은 점 마커 정밀 검출을 위한 고해상도 분석 버퍼 (480x270)
+let FW = 480, FH = 270, W = 640, H = 360;
+let mask, lumBuf, satBuf, dotVisited;
 let stream = null, det = null, aiBusy = false, running = false, pausedByHidden = false;
-let voiceOn = true, voiceOK = false, mirrorOn = false;
-let bgmOn = true, audioCtx = null, bgmGain = null, bgmTimer = null, bgmStep = 0;
+let voiceOn = true, voiceOK = false, voiceLevel = 8, mirrorOn = false;
+let bgmOn = true, bgmLevel = 4, audioCtx = null, bgmGain = null, bgmTimer = null, bgmStep = 0;
 let session = false, endAt = 0, dur = 60, score = 0, wins = 0, streak = 0;
 let target = null, lastWin = null, phase = 'READY'; // 'READY' | 'GRIP' | 'CELEBRATE'
 let baseArea = 0, basePos = null, bf = 0, gc = 0, lf = 0, anchor = null, gripAt = 0, lastNear = 0, lostAt = 0, cool = 0;
 let hand = null, lastFrame = 0, lastRender = 0, lastTimerSec = -1, lastSay = 0, lastKey = '', lastCoach = 0, coachIdx = 0;
 let nextPromptTimer = null;
+let speechFallbackTimer = null;
+let activeWinUtterance = null;
 let calloutTimer = null;
 let vis = {};
 let lastVisSig = '';
 let bursts = [];
 let lastTip = null;
-let openSpanHistory = []; // 최근 프레임의 젓가락 끝 간격(또는 엄지-검지 개폐 폭) 기록
-let smoothTips = null;    // { tipA, tipB, mid, spread, openRatio, isClosing, isClosed }
-let renderState = { food: null, tip: null, tipA: null, tipB: null, rootA: null, rootB: null, near: false, isClosed: false, openRatio: 1 };
+let openSpanHistory = [];
+let smoothSixDots = null;
+let renderState = {
+  food: null,
+  tip: null,
+  leftDots: [],
+  rightDots: [],
+  allDots: [],
+  leftCenter: null,
+  rightCenter: null,
+  dotDistPx: 0,
+  near: false,
+  isClosed: false,
+  openRatio: 1,
+  areaRatio: 1
+};
 let lastPoseMask = -1;
 let lastStText = '';
+let lastDotInfoText = '';
 let lastGbarW = '';
 let preferredKoreanFemaleVoice = null;
 
-// 경쾌한 게임 배경 음악 (Web Audio API 마림바/실로폰 멜로디 루프)
-// 안내 멘트보다 작고 부드럽게 재생되며, 음성 안내 중에는 자동으로 더 낮아짐(Ducking)
-const BGM_BASE_VOL = 0.055;
-const BGM_DUCK_VOL = 0.018;
+// 경쾌한 게임 배경 음악 (1~10단계 볼륨 조절 + 코멘트 음성 재생 시 자동 덕킹)
 const BGM_MELODY = [
-  // C5, E5, G5, E5, A5, G5, E5, D5 (경쾌한 동요풍 8박자 루프)
   523.25, 659.25, 783.99, 659.25,
   880.00, 783.99, 659.25, 587.33,
   523.25, 587.33, 659.25, 783.99,
@@ -880,13 +1018,26 @@ const BGM_BASS = [
   392.00, 0, 261.63, 0
 ];
 
+function getBgmTargetGain(isSpeaking) {
+  if (!bgmOn) return 0.0001;
+  // 1~10단계를 0.012 ~ 0.14 범위의 부드러운 게인으로 매핑
+  const base = 0.012 + ((bgmLevel - 1) / 9) * 0.128;
+  return isSpeaking ? Math.max(0.004, base * 0.30) : base;
+}
+
+function getVoiceGainVolume() {
+  if (!voiceOn) return 0;
+  // 1~10단계를 0.1 ~ 1.0 볼륨으로 매핑
+  return Math.max(0.1, Math.min(1.0, voiceLevel / 10));
+}
+
 function ensureAudioContext() {
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) {
       audioCtx = new Ctx();
       bgmGain = audioCtx.createGain();
-      bgmGain.gain.value = BGM_BASE_VOL;
+      bgmGain.gain.value = getBgmTargetGain(false);
       bgmGain.connect(audioCtx.destination);
     }
   }
@@ -916,7 +1067,7 @@ function playBgmNote(freq, durationSec, type = 'sine', volScale = 1.0) {
 function updateBgmVolume() {
   if (!audioCtx || !bgmGain) return;
   const isSpeaking = ('speechSynthesis' in window) && speechSynthesis.speaking;
-  const targetVol = !bgmOn ? 0.0001 : (isSpeaking ? BGM_DUCK_VOL : BGM_BASE_VOL);
+  const targetVol = getBgmTargetGain(isSpeaking);
   bgmGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.08);
 }
 
@@ -949,8 +1100,8 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 function getIntervals() {
   const isEco = $('ecoMode').value === 'eco';
   return isEco
-    ? { aiMs: 165, renderMs: 50 }
-    : { aiMs: 115, renderMs: 33 };
+    ? { aiMs: 145, renderMs: 45 }
+    : { aiMs: 100, renderMs: 30 };
 }
 
 function log(s) {
@@ -986,9 +1137,9 @@ if ('speechSynthesis' in window) {
   speechSynthesis.onvoiceschanged = () => selectKoreanFemaleVoice();
 }
 
-function msg(s, win) {
+function msg(s, winFlag) {
   if ($('msg').textContent !== s) $('msg').textContent = s;
-  const clsName = 'bub' + (win ? ' win' : '');
+  const clsName = 'bub' + (winFlag ? ' win' : '');
   if ($('bub').className !== clsName) $('bub').className = clsName;
 }
 
@@ -1026,17 +1177,41 @@ function unlock() {
   if (voiceOK || !('speechSynthesis' in window)) return;
   voiceOK = true;
   selectKoreanFemaleVoice();
-  try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {}
+  try {
+    const dummy = new SpeechSynthesisUtterance('');
+    dummy.volume = 0;
+    speechSynthesis.speak(dummy);
+  } catch {}
 }
 
-function say(t, key, urgent) {
+// say 함수에 onComplete 콜백 지원: 멘트가 완전히 끝난 뒤 다음 미션 실행 가능
+function say(t, key, urgent, onComplete = null) {
   msg(t, urgent && key === 'win');
-  if (!voiceOn || !voiceOK || !('speechSynthesis' in window)) return;
+
+  const estimateSpeechMs = Math.max(2200, t.length * 145 + 650);
+
+  if (!voiceOn || !voiceOK || !('speechSynthesis' in window)) {
+    if (typeof onComplete === 'function') {
+      if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
+      speechFallbackTimer = setTimeout(onComplete, estimateSpeechMs);
+    }
+    return;
+  }
+
   const n = Date.now();
-  if (!urgent && (n - lastSay < 4500 || speechSynthesis.speaking)) return;
+  if (!urgent && (n - lastSay < 4500 || speechSynthesis.speaking)) {
+    if (typeof onComplete === 'function') {
+      if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
+      speechFallbackTimer = setTimeout(onComplete, estimateSpeechMs);
+    }
+    return;
+  }
   if (!urgent && key === lastKey && n - lastSay < 12000) return;
+
   try {
     if (urgent) speechSynthesis.cancel();
+    if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
+
     const cleanText = t
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
       .replace(/\s+/g, ' ')
@@ -1045,17 +1220,39 @@ function say(t, key, urgent) {
     u.lang = 'ko-KR';
     u.rate = 0.98;
     u.pitch = 1.06;
+    u.volume = getVoiceGainVolume();
     const voice = preferredKoreanFemaleVoice || selectKoreanFemaleVoice();
     if (voice) u.voice = voice;
+
+    let completed = false;
+    const finishSpeech = () => {
+      if (completed) return;
+      completed = true;
+      if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
+      updateBgmVolume();
+      if (typeof onComplete === 'function') onComplete();
+    };
+
     u.onstart = () => updateBgmVolume();
-    u.onend = () => updateBgmVolume();
-    u.onerror = () => updateBgmVolume();
+    u.onend = () => finishSpeech();
+    u.onerror = () => finishSpeech();
+
+    if (key === 'win') activeWinUtterance = u;
+
+    // 일부 모바일 브라우저에서 onend가 누락될 경우를 대비한 안전 타임아웃
+    if (typeof onComplete === 'function') {
+      speechFallbackTimer = setTimeout(finishSpeech, estimateSpeechMs + 2200);
+    }
+
     speechSynthesis.speak(u);
     updateBgmVolume();
     lastSay = n;
     lastKey = key;
   } catch (e) {
     log('음성 ' + e.message);
+    if (typeof onComplete === 'function') {
+      setTimeout(onComplete, estimateSpeechMs);
+    }
   }
 }
 
@@ -1073,27 +1270,98 @@ function announceColorMission(colorKey, isFirst = false) {
   say(spokenText, 'mission_' + colorKey, true);
 }
 
+// 볼륨 UI 업데이트 및 이벤트 바인딩 (1~10단계)
+function syncVolumeUI() {
+  $('voiceVol').value = voiceLevel;
+  $('voiceVolLbl').textContent = `${voiceLevel}단계`;
+  $('voiceB').textContent = voiceOn ? '🗣️ 코멘트 켜짐' : '🔇 코멘트 끔';
+  $('voiceB').classList.toggle('off', !voiceOn);
+
+  $('bgmVol').value = bgmLevel;
+  $('bgmVolLbl').textContent = `${bgmLevel}단계`;
+  $('bgmB').textContent = bgmOn ? '🎵 배경음악 켜짐' : '🔇 배경음악 끔';
+  $('bgmB').classList.toggle('off', !bgmOn);
+  updateBgmVolume();
+}
+
 $('voiceB').onclick = () => {
   unlock();
   voiceOn = !voiceOn;
-  $('voiceB').textContent = voiceOn ? '🔊 음성 켜짐' : '🔇 음성 꺼짐';
-  if (voiceOn) say('좋아요, 선생님 목소리가 다시 켜졌어요. 같이 연습해 봐요!', 't', true);
-  else {
+  syncVolumeUI();
+  if (voiceOn) {
+    say(`코멘트 음성이 ${voiceLevel}단계 볼륨으로 켜졌어요!`, 't', true);
+  } else {
     speechSynthesis?.cancel();
     updateBgmVolume();
   }
 };
 
+$('voiceVol').oninput = e => {
+  unlock();
+  voiceLevel = Math.max(1, Math.min(10, +e.target.value || 8));
+  if (!voiceOn) voiceOn = true;
+  syncVolumeUI();
+};
+
+$('voiceVol').onchange = () => {
+  say(`코멘트 소리 ${voiceLevel}단계예요.`, 'vol_test', true);
+};
+
+$('voiceDown').onclick = () => {
+  unlock();
+  voiceLevel = Math.max(1, voiceLevel - 1);
+  if (!voiceOn) voiceOn = true;
+  syncVolumeUI();
+  say(`코멘트 소리 ${voiceLevel}단계예요.`, 'vol_test', true);
+};
+
+$('voiceUp').onclick = () => {
+  unlock();
+  voiceLevel = Math.min(10, voiceLevel + 1);
+  if (!voiceOn) voiceOn = true;
+  syncVolumeUI();
+  say(`코멘트 소리 ${voiceLevel}단계예요.`, 'vol_test', true);
+};
+
 $('bgmB').onclick = () => {
   unlock();
   bgmOn = !bgmOn;
-  $('bgmB').textContent = bgmOn ? '🎵 음악 켜짐' : '🔇 음악 끔';
+  syncVolumeUI();
   if (bgmOn) {
+    ensureAudioContext();
     if (session && !bgmTimer) startBgm();
-    else updateBgmVolume();
+    else playBgmNote(659.25, 0.25, 'triangle', 0.9);
   } else {
     stopBgm();
   }
+};
+
+$('bgmVol').oninput = e => {
+  unlock();
+  bgmLevel = Math.max(1, Math.min(10, +e.target.value || 4));
+  if (!bgmOn) bgmOn = true;
+  syncVolumeUI();
+};
+
+$('bgmVol').onchange = () => {
+  ensureAudioContext();
+  if (!session && bgmOn) playBgmNote(659.25, 0.25, 'triangle', 0.9);
+};
+
+$('bgmDown').onclick = () => {
+  unlock();
+  bgmLevel = Math.max(1, bgmLevel - 1);
+  if (!bgmOn) bgmOn = true;
+  syncVolumeUI();
+  if (!session) playBgmNote(523.25, 0.25, 'triangle', 0.9);
+};
+
+$('bgmUp').onclick = () => {
+  unlock();
+  bgmLevel = Math.min(10, bgmLevel + 1);
+  if (!bgmOn) bgmOn = true;
+  syncVolumeUI();
+  if (!session) playBgmNote(783.99, 0.25, 'triangle', 0.9);
 };
 
 $('mirrorB').onclick = () => {
@@ -1136,15 +1404,17 @@ function setup() {
   cv.width = W;
   cv.height = H;
 
-  FW = 240;
-  FH = Math.max(90, Math.round(240 * vh / vw));
+  // 젓가락 끝단 3개씩 총 6개 작은 점 마커를 놓치지 않도록 480px 기준 해상도 사용
+  FW = 480;
+  FH = Math.max(180, Math.round(480 * vh / vw));
   wk.width = FW;
   wk.height = FH;
   mask = new Uint8Array(FW * FH);
-  edgeBuf = new Uint8Array(FW * FH);
   lumBuf = new Uint8Array(FW * FH);
+  satBuf = new Uint8Array(FW * FH);
+  dotVisited = new Uint8Array(FW * FH);
   sizeStage();
-  log('최적화 해상도: ' + W + '×' + H + ' (분석 ' + FW + '×' + FH + ')');
+  log('6점 마커 정밀 해상도: ' + W + '×' + H + ' (분석 ' + FW + '×' + FH + ')');
 }
 
 video.addEventListener('resize', () => { if (running) setup(); });
@@ -1185,11 +1455,11 @@ function cls(r, g, b) {
   if (h >= 261 && h <= 338 && b > 80) return 'purple';
 }
 
-// [손가락 끝 경계 기점(Finger-Tip Boundary Root) 기반 젓가락 형태 및 끝단 정밀 검출기]
-function detectChopstickTipsAndPinch(d) {
+// [첨부 젓가락 특화 알고리즘] 양쪽 젓가락 끝단 3개씩 총 6개의 검은 점 마커 검출 및 거리 환산
+function detectSixDotChopsticks(d) {
   if (!hand) {
     openSpanHistory.length = 0;
-    smoothTips = null;
+    smoothSixDots = null;
     return null;
   }
 
@@ -1201,6 +1471,7 @@ function detectChopstickTipsAndPinch(d) {
   const midTip = hand[12];
   const ringTip = hand[16];
 
+  // 손가락 파지 중심과 젓가락이 뻗어 나가는 방향 벡터
   const gripX = thumbTip.x * 0.34 + indexTip.x * 0.36 + midTip.x * 0.20 + ringTip.x * 0.10;
   const gripY = thumbTip.y * 0.34 + indexTip.y * 0.36 + midTip.y * 0.20 + ringTip.y * 0.10;
 
@@ -1212,195 +1483,248 @@ function detectChopstickTipsAndPinch(d) {
   const perpX = -dirY;
   const perpY = dirX;
 
-  const fingerTips = [thumbTip, indexTip, midTip, ringTip];
-  let exitAlongMax = -1e9;
-  for (const ft of fingerTips) {
-    const proj = (ft.x - gripX) * dirX + (ft.y - gripY) * dirY;
-    if (proj > exitAlongMax) exitAlongMax = proj;
-  }
-  const rootStartNorm = Math.max(0.01, exitAlongMax + palmLen * 0.06);
-  const maxShaftLenNorm = Math.min(0.52, palmLen * 2.35);
+  // 젓가락 끝단(6개 점이 찍힌 부위) 탐색 ROI 설정: 손가락 끝 앞쪽부터 젓가락 끝까지
+  const tipZoneCenterX = gripX + dirX * (palmLen * 1.15);
+  const tipZoneCenterY = gripY + dirY * (palmLen * 1.15);
+  const searchRadiusNorm = Math.min(0.46, palmLen * 1.35);
 
-  const spanR = rootStartNorm + maxShaftLenNorm + 0.05;
-  const roiMinX = Math.max(2, Math.floor((gripX - spanR) * FW));
-  const roiMaxX = Math.min(FW - 3, Math.ceil((gripX + spanR) * FW));
-  const roiMinY = Math.max(2, Math.floor((gripY - spanR) * FH));
-  const roiMaxY = Math.min(FH - 3, Math.ceil((gripY + spanR) * FH));
+  const roiMinX = Math.max(4, Math.floor((tipZoneCenterX - searchRadiusNorm) * FW));
+  const roiMaxX = Math.min(FW - 5, Math.ceil((tipZoneCenterX + searchRadiusNorm) * FW));
+  const roiMinY = Math.max(4, Math.floor((tipZoneCenterY - searchRadiusNorm) * FH));
+  const roiMaxY = Math.min(FH - 5, Math.ceil((tipZoneCenterY + searchRadiusNorm) * FH));
 
-  for (let y = roiMinY - 1; y <= roiMaxY + 1; y++) {
+  // ROI 내부의 밝기(lumBuf) 및 채도(satBuf) 계산 (밝은 젓가락 몸체 위의 어두운 점 추출용)
+  for (let y = roiMinY - 3; y <= roiMaxY + 3; y++) {
     const row = y * FW;
-    for (let x = roiMinX - 1; x <= roiMaxX + 1; x++) {
+    for (let x = roiMinX - 3; x <= roiMaxX + 3; x++) {
       const idx = row + x;
       const j = idx << 2;
-      lumBuf[idx] = (d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8;
+      const r = d[j], g = d[j + 1], b = d[j + 2];
+      lumBuf[idx] = (r * 77 + g * 150 + b * 29) >> 8;
+      const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      satBuf[idx] = mx - mn;
     }
   }
 
-  const gripPx = gripX * FW, gripPy = gripY * FH;
-  const startPx = rootStartNorm * FW;
-  const endPx = (rootStartNorm + maxShaftLenNorm) * FW;
-  const maxLatPx = palmLen * FW * 0.72;
-  const numSlices = 18;
-  const stepPx = Math.max(1.5, (endPx - startPx) / numSlices);
+  dotVisited.fill(0);
+  const darkDotCandidates = [];
 
-  const upperSlices = [];
-  const lowerSlices = [];
+  // 로컬 주변(반경 3px 링)보다 뚜렷하게 어둡고 무채색인 작은 점(Blob) 탐색
+  for (let y = roiMinY; y <= roiMaxY; y++) {
+    const row = y * FW;
+    for (let x = roiMinX; x <= roiMaxX; x++) {
+      const idx = row + x;
+      if (mask[idx] || dotVisited[idx]) continue;
 
-  for (let s = 0; s <= numSlices; s++) {
-    const along = startPx + s * stepPx;
-    const baseX = gripPx + dirX * along;
-    const baseY = gripPy + dirY * along;
+      const cLum = lumBuf[idx];
+      // 검은 점 마커는 주변 밝은 아이보리 젓가락 표면보다 훨씬 어둡고 채도가 낮음
+      if (cLum > 135 || satBuf[idx] > 75) continue;
 
-    let bestUp = null;
-    let bestLow = null;
+      // 주변 8방향(반경 3px) 링의 평균 밝기와 비교 -> 밝은 젓가락 몸체 위에 찍힌 점인지 검증
+      const ringLum = (
+        lumBuf[idx - 3] + lumBuf[idx + 3] +
+        lumBuf[idx - 3 * FW] + lumBuf[idx + 3 * FW] +
+        lumBuf[idx - 2 * FW - 2] + lumBuf[idx - 2 * FW + 2] +
+        lumBuf[idx + 2 * FW - 2] + lumBuf[idx + 2 * FW + 2]
+      ) >> 3;
 
-    for (let lat = -maxLatPx; lat <= maxLatPx; lat += 1.0) {
-      const px = Math.round(baseX + perpX * lat);
-      const py = Math.round(baseY + perpY * lat);
-      if (px < 2 || px >= FW - 2 || py < 2 || py >= FH - 2) continue;
-      const idx = py * FW + px;
-      if (mask[idx]) continue;
+      const contrast = ringLum - cLum;
+      // 주변 밝은 표면(ringLum >= 120) 대비 최소 32 이상 어두운 작은 점만 후보로 채택
+      if (ringLum < 115 || contrast < 32) continue;
 
-      const pPlusX = Math.round(px + perpX), pPlusY = Math.round(py + perpY);
-      const pMinusX = Math.round(px - perpX), pMinusY = Math.round(py - perpY);
-      const idxP = Math.min(FW * FH - 1, Math.max(0, pPlusY * FW + pPlusX));
-      const idxM = Math.min(FW * FH - 1, Math.max(0, pMinusY * FW + pMinusX));
+      // 연결된 작은 점 픽셀 군집화 (BFS, 점 크기는 1~18픽셀 이내)
+      let qx = [x], qy = [y];
+      dotVisited[idx] = 1;
+      let sumX = 0, sumY = 0, sumW = 0, count = 0;
 
-      const crossGrad = Math.abs(lumBuf[idxP] - lumBuf[idxM]);
-      const localGrad = Math.abs(lumBuf[idx + 1] - lumBuf[idx - 1]) + Math.abs(lumBuf[idx + FW] - lumBuf[idx - FW]);
-      const edgeScore = crossGrad * 1.4 + localGrad * 0.5;
-      if (edgeScore < 38) continue;
+      for (let head = 0; head < qx.length; head++) {
+        const cx0 = qx[head], cy0 = qy[head];
+        const cIdx = cy0 * FW + cx0;
+        const w = Math.max(1, ringLum - lumBuf[cIdx]);
+        sumX += cx0 * w;
+        sumY += cy0 * w;
+        sumW += w;
+        count++;
+        if (count > 24) break; // 너무 큰 어두운 물체는 점이 아님
 
-      const progress = s / numSlices;
-      const maxAllowedLat = maxLatPx * (1.0 - progress * 0.35);
-      if (Math.abs(lat) > maxAllowedLat) continue;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            const nx = cx0 + dx, ny = cy0 + dy;
+            if (nx < roiMinX || nx > roiMaxX || ny < roiMinY || ny > roiMaxY) continue;
+            const nIdx = ny * FW + nx;
+            if (!dotVisited[nIdx] && !mask[nIdx] && lumBuf[nIdx] <= cLum + 18 && satBuf[nIdx] <= 80) {
+              dotVisited[nIdx] = 1;
+              qx.push(nx);
+              qy.push(ny);
+            }
+          }
+        }
+      }
 
-      const cand = { x: px / FW, y: py / FH, along, lat, score: edgeScore, slice: s };
-      if (lat >= 0) {
-        if (!bestUp || cand.score > bestUp.score) bestUp = cand;
-      } else {
-        if (!bestLow || cand.score > bestLow.score) bestLow = cand;
+      if (count >= 1 && count <= 22) {
+        const cxNorm = (sumX / sumW) / FW;
+        const cyNorm = (sumY / sumW) / FH;
+        // 젓가락 진행 방향(along)과 좌우 횡방향(lat) 좌표 투영
+        const along = (cxNorm - gripX) * dirX + (cyNorm - gripY) * dirY;
+        const lat = (cxNorm - gripX) * perpX + (cyNorm - gripY) * perpY;
+        if (along > palmLen * 0.25 && along < palmLen * 2.35 && Math.abs(lat) < palmLen * 0.95) {
+          darkDotCandidates.push({
+            x: cxNorm,
+            y: cyNorm,
+            along,
+            lat,
+            contrast,
+            score: contrast * Math.min(8, count)
+          });
+        }
       }
     }
-
-    if (bestUp) upperSlices.push(bestUp);
-    if (bestLow) lowerSlices.push(bestLow);
   }
 
-  const traceContinuousShaft = (slices, fallbackSign) => {
-    if (slices.length < 2) {
-      const reach = rootStartNorm + palmLen * 1.15;
-      const spreadOffset = fallbackSign * Math.max(0.005, (fingerSpanNorm * 0.20) * palmLen);
-      return {
-        root: { x: gripX + dirX * rootStartNorm + perpX * spreadOffset * 1.4, y: gripY + dirY * rootStartNorm + perpY * spreadOffset * 1.4 },
-        tip: {
-          x: Math.min(0.98, Math.max(0.02, gripX + dirX * reach + perpX * spreadOffset)),
-          y: Math.min(0.98, Math.max(0.02, gripY + dirY * reach + perpY * spreadOffset))
-        },
-        detected: false,
-        lengthNorm: palmLen * 1.15
-      };
-    }
+  // [3개씩 일렬 배열 구조 검증] 같은 젓가락 날 위에 세로(along 방향)로 나란히 찍힌 2~3개 점 군집 찾기
+  const buildLinearCollinearGroup = (cands) => {
+    if (!cands.length) return [];
+    // 점수 상위 후보 중심으로 동일 횡좌표(lat 차이 <= 0.024)에 있는 세로 일렬 점들 묶기
+    cands.sort((a, b) => b.score - a.score);
+    let bestGroup = [];
+    let bestGroupScore = -1;
 
-    const rootCandidate = slices.find(p => p.slice <= Math.ceil(numSlices * 0.45)) || slices[0];
-    const chain = [rootCandidate];
-    let prev = rootCandidate;
-
-    const maxLatJump = Math.max(4.5, palmLen * FW * 0.14);
-    for (let i = 1; i < slices.length; i++) {
-      const cur = slices[i];
-      if (cur.slice <= prev.slice) continue;
-      if (cur.slice - prev.slice > 4) break;
-      if (Math.abs(cur.lat - prev.lat) <= maxLatJump) {
-        chain.push(cur);
-        prev = cur;
+    for (let i = 0; i < Math.min(cands.length, 12); i++) {
+      const seed = cands[i];
+      const group = [seed];
+      for (let j = 0; j < cands.length; j++) {
+        if (i === j) continue;
+        const other = cands[j];
+        const dLat = Math.abs(other.lat - seed.lat);
+        const dAlong = Math.abs(other.along - seed.along);
+        // 같은 젓가락 끝에 찍힌 3개 점은 lat이 거의 같고 along 간격이 촘촘함
+        if (dLat <= Math.max(0.014, palmLen * 0.09) && dAlong >= 0.004 && dAlong <= palmLen * 0.42) {
+          // 기존 group 점들과 너무 겹치지 않으면 추가
+          if (!group.some(g => dist(g, other) < 0.004)) {
+            group.push(other);
+          }
+        }
+      }
+      group.sort((a, b) => a.along - b.along);
+      const trimmed = group.slice(0, 3); // 한쪽 젓가락당 최대 3개 점
+      const gScore = trimmed.reduce((acc, p) => acc + p.score, 0) * (trimmed.length === 3 ? 1.8 : (trimmed.length === 2 ? 1.25 : 0.7));
+      if (gScore > bestGroupScore) {
+        bestGroupScore = gScore;
+        bestGroup = trimmed;
       }
     }
-
-    const rootPt = chain[0];
-    const tail = chain.slice(Math.max(0, chain.length - 2));
-    let tx = 0, ty = 0, tw = 0;
-    for (const p of tail) {
-      tx += p.x * p.score;
-      ty += p.y * p.score;
-      tw += p.score;
-    }
-    const finalTip = { x: tx / tw, y: ty / tw };
-    const shaftLen = dist(rootPt, finalTip);
-
-    return {
-      root: { x: rootPt.x, y: rootPt.y },
-      tip: finalTip,
-      detected: chain.length >= 3 && shaftLen >= palmLen * 0.35,
-      lengthNorm: shaftLen
-    };
+    return bestGroup;
   };
 
-  const shaftA = traceContinuousShaft(upperSlices, 1);
-  const shaftB = traceContinuousShaft(lowerSlices, -1);
+  // 좌측 젓가락 날(lat < 0)과 우측 젓가락 날(lat >= 0) 분리
+  // 단, 젓가락을 완전히 오므렸을 때 두 날이 매우 가까우므로 전체 후보의 중앙 lat 기준으로 좌/우 분배
+  let splitLat = 0;
+  if (darkDotCandidates.length >= 2) {
+    const lats = darkDotCandidates.map(c => c.lat).sort((a, b) => a - b);
+    splitLat = (lats[0] + lats[lats.length - 1]) * 0.5;
+  }
 
-  if (!smoothTips) {
-    smoothTips = {
-      tipA: { x: shaftA.tip.x, y: shaftA.tip.y },
-      tipB: { x: shaftB.tip.x, y: shaftB.tip.y },
-      rootA: { x: shaftA.root.x, y: shaftA.root.y },
-      rootB: { x: shaftB.root.x, y: shaftB.root.y }
+  const leftCands = darkDotCandidates.filter(c => c.lat < splitLat);
+  const rightCands = darkDotCandidates.filter(c => c.lat >= splitLat);
+
+  const leftGroup = buildLinearCollinearGroup(leftCands);
+  const rightGroup = buildLinearCollinearGroup(rightCands);
+
+  const totalDetectedDots = leftGroup.length + rightGroup.length;
+  const bothSidesDetected = leftGroup.length >= 1 && rightGroup.length >= 1;
+
+  // 각 3개 점 군집의 무게중심 및 최선단(가장 끝점) 좌표 계산
+  const getGroupAnchor = (grp, fallbackSide) => {
+    if (grp.length > 0) {
+      let sx = 0, sy = 0;
+      for (const p of grp) { sx += p.x; sy += p.y; }
+      const center = { x: sx / grp.length, y: sy / grp.length };
+      const extremeTip = grp[grp.length - 1]; // 가장 끝쪽 점
+      return { center, tip: { x: extremeTip.x, y: extremeTip.y }, count: grp.length };
+    }
+    // 일부 프레임에서 가려질 때만 손가락 끝 기하학으로 보완
+    const reach = palmLen * 1.35;
+    const spreadOffset = fallbackSide * Math.max(0.008, (fingerSpanNorm * 0.22) * palmLen);
+    const pt = {
+      x: Math.min(0.98, Math.max(0.02, gripX + dirX * reach + perpX * spreadOffset)),
+      y: Math.min(0.98, Math.max(0.02, gripY + dirY * reach + perpY * spreadOffset))
+    };
+    return { center: pt, tip: pt, count: 0 };
+  };
+
+  const leftAnchor = getGroupAnchor(leftGroup, -1);
+  const rightAnchor = getGroupAnchor(rightGroup, 1);
+
+  if (!smoothSixDots) {
+    smoothSixDots = {
+      leftCenter: { ...leftAnchor.center },
+      rightCenter: { ...rightAnchor.center },
+      leftTip: { ...leftAnchor.tip },
+      rightTip: { ...rightAnchor.tip }
     };
   } else {
-    smoothTips.tipA.x = smoothTips.tipA.x * 0.42 + shaftA.tip.x * 0.58;
-    smoothTips.tipA.y = smoothTips.tipA.y * 0.42 + shaftA.tip.y * 0.58;
-    smoothTips.tipB.x = smoothTips.tipB.x * 0.42 + shaftB.tip.x * 0.58;
-    smoothTips.tipB.y = smoothTips.tipB.y * 0.42 + shaftB.tip.y * 0.58;
-    smoothTips.rootA.x = smoothTips.rootA.x * 0.5 + shaftA.root.x * 0.5;
-    smoothTips.rootA.y = smoothTips.rootA.y * 0.5 + shaftA.root.y * 0.5;
-    smoothTips.rootB.x = smoothTips.rootB.x * 0.5 + shaftB.root.x * 0.5;
-    smoothTips.rootB.y = smoothTips.rootB.y * 0.5 + shaftB.root.y * 0.5;
+    const alpha = bothSidesDetected ? 0.65 : 0.45;
+    smoothSixDots.leftCenter.x = smoothSixDots.leftCenter.x * (1 - alpha) + leftAnchor.center.x * alpha;
+    smoothSixDots.leftCenter.y = smoothSixDots.leftCenter.y * (1 - alpha) + leftAnchor.center.y * alpha;
+    smoothSixDots.rightCenter.x = smoothSixDots.rightCenter.x * (1 - alpha) + rightAnchor.center.x * alpha;
+    smoothSixDots.rightCenter.y = smoothSixDots.rightCenter.y * (1 - alpha) + rightAnchor.center.y * alpha;
+    smoothSixDots.leftTip.x = smoothSixDots.leftTip.x * (1 - alpha) + leftAnchor.tip.x * alpha;
+    smoothSixDots.leftTip.y = smoothSixDots.leftTip.y * (1 - alpha) + leftAnchor.tip.y * alpha;
+    smoothSixDots.rightTip.x = smoothSixDots.rightTip.x * (1 - alpha) + rightAnchor.tip.x * alpha;
+    smoothSixDots.rightTip.y = smoothSixDots.rightTip.y * (1 - alpha) + rightAnchor.tip.y * alpha;
   }
 
-  const tipA = smoothTips.tipA;
-  const tipB = smoothTips.tipB;
-  const rootA = smoothTips.rootA;
-  const rootB = smoothTips.rootB;
-  const mid = { x: (tipA.x + tipB.x) * 0.5, y: (tipA.y + tipB.y) * 0.5 };
+  const lCenter = smoothSixDots.leftCenter;
+  const rCenter = smoothSixDots.rightCenter;
+  const mid = { x: (lCenter.x + rCenter.x) * 0.5, y: (lCenter.y + rCenter.y) * 0.5 };
 
-  const tipGapNorm = dist(tipA, tipB) / palmLen;
-  const rootGapNorm = Math.max(0.08, dist(rootA, rootB) / palmLen);
-  const convergenceRatio = tipGapNorm / rootGapNorm;
+  // 양쪽 3개씩 총 6개 점 그룹 사이의 실제 거리 환산 (픽셀 거리 & 손바닥 크기 정규화 거리)
+  const dotDistPx = Math.hypot((lCenter.x - rCenter.x) * W, (lCenter.y - rCenter.y) * H);
+  const dotSpanNorm = dist(lCenter, rCenter) / palmLen;
 
-  const bothEdgesFound = shaftA.detected && shaftB.detected;
-  const combinedGap = bothEdgesFound
-    ? (tipGapNorm * 0.55 + Math.min(1.2, convergenceRatio * 0.55) * 0.25 + fingerSpanNorm * 0.20)
-    : (fingerSpanNorm * 0.78 + tipGapNorm * 0.22);
+  // 6개 점 양쪽이 모두 잡히면 6개 점 간 거리를 최우선(85%)으로 환산하고, 가려질 때만 손가락 간격 보조 반영
+  const effectiveSpan = bothSidesDetected
+    ? (dotSpanNorm * 0.85 + fingerSpanNorm * 0.15)
+    : (fingerSpanNorm * 0.72 + dotSpanNorm * 0.28);
 
-  openSpanHistory.push(combinedGap);
+  openSpanHistory.push(effectiveSpan);
   if (openSpanHistory.length > 8) openSpanHistory.shift();
 
-  let maxRecentGap = combinedGap;
+  let maxRecentSpan = effectiveSpan;
   for (let i = 0; i < openSpanHistory.length; i++) {
-    if (openSpanHistory[i] > maxRecentGap) maxRecentGap = openSpanHistory[i];
+    if (openSpanHistory[i] > maxRecentSpan) maxRecentSpan = openSpanHistory[i];
   }
 
-  const closedThreshold = 0.36;
-  const openThreshold = 0.80;
-  const openness = Math.max(0, Math.min(1, (combinedGap - closedThreshold) / (openThreshold - closedThreshold)));
+  // 첨부 사진 2장 비교:
+  // 벌렸을 때(첫번째 사진): 양쪽 3개 점 사이 간격이 넓음 (effectiveSpan >= 0.65)
+  // 오므렸을 때(두번째 사진): 양쪽 3개 점이 거의 맞닿을 정도로 가까움 (effectiveSpan <= 0.34)
+  const closedThreshold = 0.28;
+  const openThreshold = 0.78;
+  const openness = Math.max(0, Math.min(1, (effectiveSpan - closedThreshold) / (openThreshold - closedThreshold)));
 
-  const contraction = maxRecentGap - combinedGap;
-  const isClosingMotion = (contraction >= 0.05 && combinedGap <= 0.58);
-  const isPinchedClosed = (combinedGap <= 0.42) || (bothEdgesFound && convergenceRatio <= 0.52 && tipGapNorm <= 0.35) || isClosingMotion;
+  const contraction = maxRecentSpan - effectiveSpan;
+  const isClosingMotion = (contraction >= 0.055 && effectiveSpan <= 0.52);
+  const isPinchedClosed = (effectiveSpan <= 0.38) || isClosingMotion;
 
   return {
     x: mid.x,
     y: mid.y,
-    tipA: { x: tipA.x, y: tipA.y },
-    tipB: { x: tipB.x, y: tipB.y },
-    rootA: { x: rootA.x, y: rootA.y },
-    rootB: { x: rootB.x, y: rootB.y },
-    gapNorm: combinedGap,
+    leftCenter: { x: lCenter.x, y: lCenter.y },
+    rightCenter: { x: rCenter.x, y: rCenter.y },
+    leftDots: leftGroup,
+    rightDots: rightGroup,
+    allDots: [...leftGroup, ...rightGroup],
+    detectedCount: totalDetectedDots,
+    bothSidesDetected,
+    dotDistPx,
+    dotSpanNorm,
+    effectiveSpan,
     openness,
     contraction,
     isClosingMotion,
-    isPinchedClosed,
-    bothEdgesFound
+    isPinchedClosed
   };
 }
 
@@ -1410,7 +1734,7 @@ function scan(d) {
     const palmPx = Math.max(0.03, dist(hand[0], hand[9])) * FW;
     for (let idx = 0; idx < hand.length; idx++) {
       const isFingerTip = (idx === 4 || idx === 8 || idx === 12 || idx === 16 || idx === 20);
-      const R = Math.max(4, palmPx * (isFingerTip ? 0.28 : 0.42));
+      const R = Math.max(5, palmPx * (isFingerTip ? 0.26 : 0.40));
       const p = hand[idx];
       const px = p.x * FW, py = p.y * FH;
       const y0 = Math.max(0, (py - R) | 0), y1 = Math.min(FH, py + R);
@@ -1432,23 +1756,24 @@ function scan(d) {
     purple: { n: 0, x: 0, y: 0 }
   };
 
-  for (let y = 2; y < FH - 2; y++) {
+  // 목표 음식 색상 면적(픽셀 수 n) 정밀 집계 (2픽셀 간격 샘플링 후 4배 면적 환산으로 고해상도 속도 유지)
+  for (let y = 2; y < FH - 2; y += 2) {
     const row = y * FW;
-    for (let x = 2; x < FW - 2; x++) {
+    for (let x = 2; x < FW - 2; x += 2) {
       const i = row + x;
       if (mask[i]) continue;
       const j = i << 2, r = d[j], g = d[j + 1], b = d[j + 2];
       const c = cls(r, g, b);
       if (c) {
         const s = S[c];
-        s.n++;
-        s.x += x;
-        s.y += y;
+        s.n += 4;
+        s.x += x * 4;
+        s.y += y * 4;
       }
     }
   }
 
-  const tip = detectChopstickTipsAndPinch(d);
+  const tip = detectSixDotChopsticks(d);
   return { S, tip };
 }
 
@@ -1647,10 +1972,10 @@ function updateAndDrawFireworks() {
   }
 }
 
-// [성공 판정 처리] 감탄사 생략 + 연속 성공(콤보) 칭찬 멘트 + 4초 후 다음 미션 진행
+// [성공 판정 처리] 성공 여부와 칭찬 멘트가 완전히 끝난 후(onComplete) 다음 미션으로 진행
 function win(fxPoint) {
   if (!session || phase === 'CELEBRATE' || cool > performance.now()) return;
-  cool = performance.now() + 4100;
+  cool = performance.now() + 12000; // 멘트가 끝날 때까지 중복 진입 차단
   phase = 'CELEBRATE';
   wins++;
   streak++;
@@ -1658,7 +1983,7 @@ function win(fxPoint) {
   const succeededColor = target;
   lastWin = succeededColor;
   $('score').textContent = score;
-  setGauge(100, '🎉 성공! 잠시 후 다음 미션이 나와요');
+  setGauge(100, '🎉 성공! 칭찬 멘트가 끝나면 다음 미션이 나와요');
 
   if (fxPoint) {
     spawnStarFirework(fxPoint.x, fxPoint.y);
@@ -1686,21 +2011,26 @@ function win(fxPoint) {
     bannerSub = `👑 ${streak}연속 대성공! 전설의 젓가락 왕! ⭐ +10점`;
   }
 
-  showCallout(succeededColor, bannerSub, winHeadline, true, 4000);
-  say(winSpoken, 'win', true);
+  showCallout(succeededColor, bannerSub, winHeadline, true, 0);
 
   if (nextPromptTimer) clearTimeout(nextPromptTimer);
-  nextPromptTimer = setTimeout(() => {
-    if (!session) return;
-    resetRound();
-    const hasNext = pickTarget();
-    if (hasNext && target) {
-      announceColorMission(target, false);
-    } else {
-      showCallout(null, '음식을 찾고 있어요', '매트 위에 색깔 음식을 놓아 주세요!', false, 3000);
-      say('매트 위에 색깔 음식을 올려 주시면 바로 다음 미션을 알려 드릴게요.', 'needfood', true);
-    }
-  }, 4000);
+
+  // 성공 여부 및 칭찬 멘트가 완전히 끝난 뒤 다음 미션으로 전환
+  say(winSpoken, 'win', true, () => {
+    if (!session || phase !== 'CELEBRATE') return;
+    nextPromptTimer = setTimeout(() => {
+      if (!session || phase !== 'CELEBRATE') return;
+      cool = 0;
+      resetRound();
+      const hasNext = pickTarget();
+      if (hasNext && target) {
+        announceColorMission(target, false);
+      } else {
+        showCallout(null, '음식을 찾고 있어요', '매트 위에 색깔 음식을 놓아 주세요!', false, 3000);
+        say('매트 위에 색깔 음식을 올려 주시면 바로 다음 미션을 알려 드릴게요.', 'needfood', true);
+      }
+    }, 650);
+  });
 }
 
 function renderDetectedPills(visibleKeys) {
@@ -1726,11 +2056,25 @@ function update(t) {
   const { S, tip } = scan(wc.getImageData(0, 0, FW, FH).data);
   if (tip) lastTip = tip;
 
-  for (const k of KEYS) vis[k] = S[k].n >= 16;
+  // 480x270 버퍼 기준으로 충분한 음식 색상 면적(>= 64px) 확인
+  for (const k of KEYS) vis[k] = S[k].n >= 64;
   const visibleKeys = KEYS.filter(k => vis[k]);
   renderDetectedPills(visibleKeys);
 
-  // 성공 축하 지연(CELEBRATE) 중에는 미션을 미리 바꾸지 않음
+  // 6개 점 마커 검출 상태 및 거리 환산 표시 업데이트
+  let dotStatusText = '🔍 젓가락 양쪽 끝 6개 점 마커 탐색 중';
+  if (tip) {
+    const stateTag = tip.isPinchedClosed ? '오므림(잡기)' : '벌어짐(열림)';
+    dotStatusText = tip.detectedCount > 0
+      ? `⚫ 6점 마커 ${tip.detectedCount}/6개 인식 · 양쪽 거리 ${Math.round(tip.dotDistPx)}px (${stateTag})`
+      : `🥢 젓가락 끝 간격 환산 ${Math.round(tip.dotDistPx)}px (${stateTag})`;
+  }
+  if (dotStatusText !== lastDotInfoText) {
+    lastDotInfoText = dotStatusText;
+    $('dotInfo').textContent = dotStatusText;
+  }
+
+  // 성공 축하 멘트(CELEBRATE) 진행 중에는 미션을 미리 바꾸지 않음
   if (session && phase !== 'CELEBRATE' && (!target || !vis[target]) && visibleKeys.length > 0 && phase === 'READY') {
     if (pickTarget() && target) {
       announceColorMission(target, false);
@@ -1738,7 +2082,7 @@ function update(t) {
   }
 
   const s = target ? S[target] : null;
-  const food = (s && s.n >= 14)
+  const food = (s && s.n >= 56)
     ? { x: s.x / s.n / FW, y: s.y / s.n / FH, n: s.n, r: Math.sqrt(s.n / Math.PI) / FW }
     : null;
 
@@ -1749,13 +2093,16 @@ function update(t) {
 
   coach(tip, t);
 
+  let currentAreaRatio = 1;
+
   if (session) {
     if (phase === 'CELEBRATE') {
-      setGauge(100, '🎉 성공! 다음 미션을 준비하고 있어요…');
+      setGauge(100, '🎉 성공! 칭찬 멘트가 끝나면 다음 미션이 나와요…');
     } else if (!target || (!food && phase === 'READY')) {
       setGauge(0, '매트 위에 색깔 음식을 놓아 주세요');
     } else if (phase === 'READY') {
       if (food) {
+        // 바닥 매트에 놓여 있을 때의 기준 음식 색상 면적(baseArea) 기록
         baseArea = baseArea ? baseArea * 0.8 + food.n * 0.2 : food.n;
         basePos = basePos
           ? { x: basePos.x * 0.8 + food.x * 0.2, y: basePos.y * 0.8 + food.y * 0.2 }
@@ -1766,6 +2113,8 @@ function update(t) {
         gc++;
         if (gc >= 2) {
           phase = 'GRIP';
+          // 음식을 잡은 순간의 바닥 면적 스냅샷 고정
+          baseArea = Math.max(40, baseArea || food.n);
           anchor = basePos ? { x: basePos.x, y: basePos.y } : { x: food.x, y: food.y };
           gripAt = t;
           lf = 0;
@@ -1780,7 +2129,7 @@ function update(t) {
       if (near && !pinched) {
         readyStatus = '🤏 좋아요! 이제 위쪽 젓가락을 오므려 집으세요';
       } else if (grippingFood) {
-        readyStatus = '🥢 꽉 집었어요! 살짝 들어 올려요';
+        readyStatus = '🥢 꽉 집었어요! 위로 살짝 들어 올려요';
       }
       const proximityBonus = (near && !pinched) ? 25 : 0;
       setGauge(Math.min(100, proximityBonus + gc * 38), readyStatus);
@@ -1796,33 +2145,35 @@ function update(t) {
       } else {
         lostAt = 0;
         const mountCm = Math.min(120, Math.max(25, +$('mount').value || 55));
-        const sc = Math.sqrt(food.n / Math.max(5, baseArea));
-        const hArea = Math.max(0, mountCm * (1 - 1 / Math.max(0.4, sc)));
-        const liftY = Math.max(0, anchor.y - food.y);
-        const hVert = liftY * mountCm * 1.6;
-        const moveDist = dist(food, anchor);
-        const hMove = moveDist * mountCm * 0.9;
-        const h = Math.max(hArea, hVert, hMove);
 
-        const isLiftedSlightly = (sc >= 1.06) || (liftY >= 0.025) || (moveDist >= 0.035 && grippingFood);
+        // [화면 내 목표 음식 색상 면적(Area) 기반 들어올리기 환산]
+        // 카메라 쪽으로 들어 올릴수록 화면에 보이는 목표 음식 색상의 면적(food.n)이 기준 면적(baseArea)보다 커짐
+        currentAreaRatio = food.n / Math.max(40, baseArea);
+        const areaIncreasePct = Math.max(0, (currentAreaRatio - 1) * 100);
+        // 핀홀 카메라 투영 공식 기반 들어올린 높이(cm) 환산: h = H_mount * (1 - 1 / sqrt(Area_now / Area_base))
+        const scaleLinear = Math.sqrt(Math.max(0.4, currentAreaRatio));
+        const liftedHeightCm = Math.max(0, mountCm * (1 - 1 / scaleLinear));
+
+        // 면적이 14% 이상 증가(높이 약 3.5cm 이상 상승)하면 들어 올린 것으로 판정
+        const isAreaLifted = (currentAreaRatio >= 1.14) || (liftedHeightCm >= 3.5);
         const stillHolding = (t - lastNear < 1800) && (!tip || tip.openness < 0.72);
 
         if (!stillHolding && tip && tip.openness >= 0.78) {
           lf = Math.max(0, lf - 1);
-        } else if (stillHolding && isLiftedSlightly) {
+        } else if (stillHolding && isAreaLifted) {
           lf++;
         } else {
           lf = Math.max(0, lf - 1);
         }
 
-        const pct = Math.min(100, Math.round(lf * 50 + Math.min(45, h * 15)));
-        let gripStatus = '오므린 채로 위로 살짝 들어 올려 보세요';
+        const areaProgress = Math.min(100, Math.round(((currentAreaRatio - 1) / 0.16) * 85 + lf * 15));
+        let gripStatus = `음식 면적 +${Math.round(areaIncreasePct)}% (${liftedHeightCm.toFixed(1)}cm) · 위로 더 들어 올려요`;
         if (tip && tip.openness >= 0.75) {
           gripStatus = '🤏 젓가락이 벌어졌어요! 다시 꼭 오므려 주세요';
-        } else if (isLiftedSlightly) {
-          gripStatus = '✨ 오므린 채로 들어 올렸어요! 성공 직전!';
+        } else if (isAreaLifted) {
+          gripStatus = `✨ 면적 +${Math.round(areaIncreasePct)}% 상승! 들어올리기 성공 직전!`;
         }
-        setGauge(pct, gripStatus);
+        setGauge(Math.max(15, areaProgress), gripStatus);
 
         if (lf >= 2) {
           const burstPoint = tip || lastTip || food || anchor || { x: 0.5, y: 0.5 };
@@ -1838,29 +2189,32 @@ function update(t) {
   } else {
     const practiceHint = !running
       ? '준비하고 있어요'
-      : (pinched ? '🤏 젓가락 끝 오므림 감지됨! · 게임 시작을 눌러요' : '젓가락 끝을 오므렸다 펴며 연습해 보세요!');
+      : (pinched ? '🤏 6점 젓가락 오므림 감지됨! · 게임 시작을 눌러요' : '젓가락 끝을 오므렸다 펴며 연습해 보세요!');
     setGauge(0, practiceHint);
   }
 
   return {
     food,
     tip,
-    tipA: tip?.tipA || null,
-    tipB: tip?.tipB || null,
-    rootA: tip?.rootA || null,
-    rootB: tip?.rootB || null,
+    leftDots: tip?.leftDots || [],
+    rightDots: tip?.rightDots || [],
+    allDots: tip?.allDots || [],
+    leftCenter: tip?.leftCenter || null,
+    rightCenter: tip?.rightCenter || null,
+    dotDistPx: tip?.dotDistPx || 0,
     near,
     isClosed: pinched,
-    openRatio: tip ? tip.openness : 1
+    openRatio: tip ? tip.openness : 1,
+    areaRatio: currentAreaRatio
   };
 }
 
 function renderCanvas() {
   cx.clearRect(0, 0, W, H);
-  const { food, tip, near } = renderState;
+  const { food, leftDots, rightDots, leftCenter, rightCenter, dotDistPx, near, isClosed, areaRatio } = renderState;
 
   if (food && target) {
-    const fx = food.x * W, fy = food.y * H, fr = Math.max(18, food.r * W * 1.3);
+    const fx = food.x * W, fy = food.y * H, fr = Math.max(18, food.r * W * 1.25);
     cx.save();
     cx.strokeStyle = '#ffffff';
     cx.lineWidth = 7;
@@ -1873,27 +2227,73 @@ function renderCanvas() {
     cx.beginPath();
     cx.arc(fx, fy, fr, 0, Math.PI * 2);
     cx.stroke();
+
+    // GRIP 상태에서 음식 색상 면적 증가율 실시간 뱃지 표출
+    if (session && phase === 'GRIP' && areaRatio > 1.02) {
+      const pctTxt = `면적 +${Math.round((areaRatio - 1) * 100)}%`;
+      cx.font = 'bold 14px "Jua", sans-serif';
+      const tw = cx.measureText(pctTxt).width + 14;
+      cx.fillStyle = 'rgba(37, 48, 76, 0.85)';
+      cx.beginPath();
+      cx.roundRect(fx - tw / 2, fy - fr - 26, tw, 22, 11);
+      cx.fill();
+      cx.fillStyle = '#ffd43b';
+      cx.textAlign = 'center';
+      cx.fillText(pctTxt, fx, fy - fr - 10);
+    }
     cx.restore();
   }
 
-  const { tipA, tipB, rootA, rootB, isClosed } = renderState;
-  if (tipA && tipB) {
-    const ax = tipA.x * W, ay = tipA.y * H;
-    const bx = tipB.x * W, by = tipB.y * H;
+  // [6개 점 마커 및 양쪽 군집 거리 시각화]
+  if (leftCenter && rightCenter) {
+    const ax = leftCenter.x * W, ay = leftCenter.y * H;
+    const bx = rightCenter.x * W, by = rightCenter.y * H;
     const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
     cx.save();
 
-    if (rootA && rootB) {
-      cx.strokeStyle = isClosed ? 'rgba(56, 217, 169, 0.85)' : 'rgba(255, 255, 255, 0.8)';
-      cx.lineWidth = 3;
+    // 왼쪽 3개 점 연결선 & 개별 마커 표시
+    if (leftDots.length >= 2) {
+      cx.strokeStyle = '#4aa3ff';
+      cx.lineWidth = 2.5;
       cx.beginPath();
-      cx.moveTo(rootA.x * W, rootA.y * H);
-      cx.lineTo(ax, ay);
-      cx.moveTo(rootB.x * W, rootB.y * H);
-      cx.lineTo(bx, by);
+      leftDots.forEach((p, idx) => {
+        if (idx === 0) cx.moveTo(p.x * W, p.y * H);
+        else cx.lineTo(p.x * W, p.y * H);
+      });
+      cx.stroke();
+    }
+    for (const p of leftDots) {
+      cx.fillStyle = '#4aa3ff';
+      cx.strokeStyle = '#ffffff';
+      cx.lineWidth = 2;
+      cx.beginPath();
+      cx.arc(p.x * W, p.y * H, 4.5, 0, Math.PI * 2);
+      cx.fill();
       cx.stroke();
     }
 
+    // 오른쪽 3개 점 연결선 & 개별 마커 표시
+    if (rightDots.length >= 2) {
+      cx.strokeStyle = '#ff6b6b';
+      cx.lineWidth = 2.5;
+      cx.beginPath();
+      rightDots.forEach((p, idx) => {
+        if (idx === 0) cx.moveTo(p.x * W, p.y * H);
+        else cx.lineTo(p.x * W, p.y * H);
+      });
+      cx.stroke();
+    }
+    for (const p of rightDots) {
+      cx.fillStyle = '#ff6b6b';
+      cx.strokeStyle = '#ffffff';
+      cx.lineWidth = 2;
+      cx.beginPath();
+      cx.arc(p.x * W, p.y * H, 4.5, 0, Math.PI * 2);
+      cx.fill();
+      cx.stroke();
+    }
+
+    // 양쪽 3개 점 군집 사이의 거리 브릿지 라인
     cx.strokeStyle = isClosed ? '#38d9a9' : '#ffd43b';
     cx.lineWidth = isClosed ? 5 : 3;
     cx.setLineDash(isClosed ? [] : [4, 3]);
@@ -1903,23 +2303,38 @@ function renderCanvas() {
     cx.stroke();
     cx.setLineDash([]);
 
+    // 양쪽 군집 중심 포인트
     for (const [px, py] of [[ax, ay], [bx, by]]) {
       cx.fillStyle = isClosed ? '#20c997' : '#ffffff';
       cx.strokeStyle = '#25304c';
       cx.lineWidth = 2.5;
       cx.beginPath();
-      cx.arc(px, py, 6.5, 0, Math.PI * 2);
+      cx.arc(px, py, 6, 0, Math.PI * 2);
       cx.fill();
       cx.stroke();
     }
 
+    // 중앙 집게 포인터 및 거리(px) 라벨
     cx.fillStyle = (near && isClosed) ? '#38d9a9' : (isClosed ? '#63e6be' : '#ffd43b');
     cx.strokeStyle = '#25304c';
     cx.lineWidth = 3;
     cx.beginPath();
-    cx.arc(mx, my, (near && isClosed) ? 12 : 8, 0, Math.PI * 2);
+    cx.arc(mx, my, (near && isClosed) ? 11 : 7.5, 0, Math.PI * 2);
     cx.fill();
     cx.stroke();
+
+    if (dotDistPx > 0) {
+      const distLabel = `${Math.round(dotDistPx)}px`;
+      cx.font = 'bold 12px "Jua", sans-serif';
+      cx.fillStyle = 'rgba(37, 48, 76, 0.82)';
+      cx.beginPath();
+      cx.roundRect(mx - 22, my + 13, 44, 18, 9);
+      cx.fill();
+      cx.fillStyle = isClosed ? '#63e6be' : '#ffd43b';
+      cx.textAlign = 'center';
+      cx.fillText(distLabel, mx, my + 26);
+    }
+
     cx.restore();
   }
 
@@ -1992,10 +2407,12 @@ function begin() {
     return;
   }
   if (nextPromptTimer) clearTimeout(nextPromptTimer);
+  if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
   dur = +$('dur').value || 60;
   wins = 0;
   streak = 0;
   score = 0;
+  cool = 0;
   lastWin = null;
   lastTimerSec = -1;
   bursts = [];
@@ -2019,6 +2436,7 @@ function finish() {
   stopBgm();
   hideCallout();
   if (nextPromptTimer) clearTimeout(nextPromptTimer);
+  if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
   $('play').disabled = false;
   $('time').textContent = fmt(dur);
   $('tchip').classList.remove('urgent');
@@ -2097,8 +2515,8 @@ $('start').onclick = async () => {
       audio: false,
       video: {
         facingMode: { ideal: 'environment' },
-        width: { ideal: 640, max: 960 },
-        height: { ideal: 360, max: 540 },
+        width: { ideal: 960, max: 1280 },
+        height: { ideal: 540, max: 720 },
         frameRate: { ideal: 24, max: 30 }
       }
     });
@@ -2132,6 +2550,7 @@ $('stop').onclick = () => {
   stopBgm();
   hideCallout();
   if (nextPromptTimer) clearTimeout(nextPromptTimer);
+  if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
   stream?.getTracks().forEach(t => t.stop());
   stream = null;
   video.srcObject = null;
@@ -2147,6 +2566,7 @@ $('stop').onclick = () => {
   msg('카메라를 껐어요. 오늘 정말 잘했어, 다음에 또 만나요! 👋');
 };
 
+syncVolumeUI();
 showTarget();
 sizeStage();
 </script>
