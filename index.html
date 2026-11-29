@@ -3,24 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#72c6ff">
-<title>🐰 콕콕 젓가락 대모험 v2.1</title>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#e6ebf2">
+<title>콕콕 젓가락 대모험 v2.2 · Liquid Glass UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #25304c;
-  --sky-top: #72c6ff;
-  --sky-bot: #e3f5ff;
-  --sun: #ffd43b;
-  --sun-dark: #f59f00;
-  --coral: #ff6b6b;
-  --coral-dark: #fa5252;
-  --mint: #38d9a9;
-  --mint-dark: #20c997;
-  --grape: #9775fa;
-  --paper: #fffdf7;
-  --cream: #fff9db;
-  font-family: "Jua", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --ink: #222938;
+  --ink-soft: #596377;
+  --ink-muted: #8892a6;
+
+  /* 스튜디오 앰비언트 배경 */
+  --bg-top: #eef1f6;
+  --bg-mid: #e4e8f0;
+  --bg-bot: #dae0eb;
+
+  /* 기본 회색 반투명 유리 표면 */
+  --glass-gray: rgba(235, 239, 246, 0.56);
+  --glass-gray-deep: rgba(214, 220, 231, 0.52);
+  --glass-panel: rgba(255, 255, 255, 0.54);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-subtle: rgba(180, 190, 208, 0.35);
+
+  /* 설정/활성화 시 은은하게 라이팅되는 글로우 컬러 */
+  --glow-blue-bg: linear-gradient(135deg, rgba(212, 228, 255, 0.78), rgba(238, 245, 255, 0.62));
+  --glow-blue-shadow: 0 8px 22px rgba(116, 162, 255, 0.28), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 8px rgba(120, 165, 255, 0.25);
+  --glow-blue-border: rgba(164, 198, 255, 0.9);
+
+  --glow-mint-bg: linear-gradient(135deg, rgba(206, 247, 232, 0.78), rgba(236, 253, 247, 0.62));
+  --glow-mint-shadow: 0 8px 22px rgba(72, 207, 168, 0.26), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 8px rgba(72, 207, 168, 0.24);
+  --glow-mint-border: rgba(145, 232, 203, 0.9);
+
+  --glow-peach-bg: linear-gradient(135deg, rgba(255, 225, 198, 0.82), rgba(255, 244, 234, 0.64));
+  --glow-peach-shadow: 0 8px 22px rgba(247, 168, 108, 0.28), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 8px rgba(247, 168, 108, 0.26);
+  --glow-peach-border: rgba(255, 198, 152, 0.92);
+
+  --glow-pink-bg: linear-gradient(135deg, rgba(246, 214, 238, 0.78), rgba(252, 240, 249, 0.62));
+  --glow-pink-shadow: 0 8px 22px rgba(224, 142, 202, 0.26), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 8px rgba(224, 142, 202, 0.24);
+  --glow-pink-border: rgba(238, 178, 222, 0.9);
+
+  /* 기본 비활성 회색 유리 입체 그림자 */
+  --shadow-glass:
+    0 10px 26px rgba(34, 41, 56, 0.07),
+    0 2px 6px rgba(34, 41, 56, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 7px rgba(168, 178, 198, 0.22);
+
+  font-family: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ink);
 }
 
@@ -39,15 +67,28 @@ html, body {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 8% 12%, rgba(255,255,255,0.9) 0 42px, transparent 44px),
-    radial-gradient(circle at 13% 10%, rgba(255,255,255,0.9) 0 32px, transparent 34px),
-    radial-gradient(circle at 88% 16%, rgba(255,255,255,0.85) 0 48px, transparent 50px),
-    radial-gradient(circle at 93% 14%, rgba(255,255,255,0.85) 0 30px, transparent 32px),
-    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 78%, #b2f2bb 78%, #8ce99a 100%);
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 45%),
+    radial-gradient(circle at 86% 18%, rgba(216, 228, 252, 0.55) 0%, rgba(216, 228, 252, 0) 48%),
+    radial-gradient(circle at 75% 88%, rgba(248, 224, 212, 0.45) 0%, rgba(248, 224, 212, 0) 45%),
+    linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
   overflow-y: hidden;
 }
 
 button, select, input { font: inherit; color: var(--ink); }
+
+.ico {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.ico-sm { width: 15px; height: 15px; }
+.ico-lg { width: 22px; height: 22px; }
 
 .app {
   width: 100%;
@@ -55,82 +96,117 @@ button, select, input { font: inherit; color: var(--ink); }
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(275px, 30vw, 370px);
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 31vw, 380px);
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px;
-  padding-top: max(12px, env(safe-area-inset-top));
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  gap: 14px;
+  padding: 14px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
   overflow-x: hidden;
 }
 
+/* 상단 반투명 유리 헤더 */
 header {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 4px solid var(--ink);
-  border-radius: 24px;
-  padding: 8px 14px;
-  box-shadow: 0 5px 0 var(--ink);
+  gap: 12px;
+  background: var(--glass-panel);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 26px;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-glass);
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(19px, 2.6vw, 28px);
-  font-weight: 400;
+  font-size: clamp(18px, 2.3vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   white-space: nowrap;
-  text-shadow: 2px 2px 0 #fff;
+  color: var(--ink);
+}
+
+.brand-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--glow-blue-bg);
+  border: 1.5px solid var(--glow-blue-border);
+  box-shadow: var(--glow-blue-shadow);
+  display: grid;
+  place-items: center;
+  color: #3563c9;
+  flex-shrink: 0;
 }
 
 .badge-ver {
-  font-size: 12px;
-  background: var(--grape);
-  color: #fff;
-  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--glass-gray);
+  color: var(--ink-soft);
+  padding: 3px 9px;
   border-radius: 999px;
-  border: 2px solid var(--ink);
-  text-shadow: none;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.85);
   flex-shrink: 0;
 }
 
 .header-chips {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
+/* 캡슐형 상태 칩 (은은한 내부 라이팅) */
 .chip {
-  background: var(--sun);
-  border: 3px solid var(--ink);
+  background: var(--glow-peach-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid var(--glow-peach-border);
   border-radius: 999px;
-  padding: 4px 14px;
-  font-size: clamp(16px, 2vw, 21px);
-  box-shadow: 0 3px 0 var(--ink);
+  padding: 6px 16px;
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 600;
+  box-shadow: var(--glow-peach-shadow);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   white-space: nowrap;
+  color: #5b3818;
 }
 
-.chip.timer { background: #fff; }
-.chip.timer.urgent { background: #ffe3e3; color: #e03131; }
+.chip.timer {
+  background: var(--glass-gray);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  color: var(--ink);
+}
+
+.chip.timer.urgent {
+  background: var(--glow-pink-bg);
+  border-color: var(--glow-pink-border);
+  box-shadow: var(--glow-pink-shadow);
+  color: #a61e4d;
+}
 
 .play {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
+/* 카메라 뷰포트 유리 프레임 */
 .cam {
   flex: 1;
   min-height: 0;
@@ -140,10 +216,12 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #14213d;
-  border: 5px solid var(--ink);
-  border-radius: 28px;
-  box-shadow: 0 7px 0 var(--ink);
+  background: rgba(24, 30, 44, 0.88);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 30px;
+  box-shadow:
+    0 16px 36px rgba(34, 41, 56, 0.12),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
   overflow: hidden;
   position: relative;
   touch-action: pan-y;
@@ -152,7 +230,7 @@ h1 {
 #stage {
   position: absolute;
   inset: 0;
-  background: #14213d;
+  background: linear-gradient(145deg, #273147 0%, #181f2e 100%);
   overflow: hidden;
   width: 100%;
   height: 100%;
@@ -180,70 +258,85 @@ h1 {
   display: grid;
   place-content: center;
   text-align: center;
-  color: #fff;
-  font-size: clamp(17px, 2.8vw, 25px);
-  line-height: 1.6;
-  padding: 20px;
-  background: radial-gradient(circle at center, #264073 0%, #14213d 100%);
+  color: #f1f5fb;
+  font-size: clamp(16px, 2.3vw, 20px);
+  line-height: 1.65;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(132, 174, 255, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(114, 224, 192, 0.16) 0%, transparent 55%),
+    linear-gradient(155deg, #242d40 0%, #171d2b 100%);
 }
 
-#ph .cam-icon {
-  font-size: 60px;
-  display: inline-block;
-  margin-bottom: 8px;
+#ph .cam-orb {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
 }
 
 #stage.on #ph { display: none; }
 
-/* 미션 배너 (상단) */
+/* 상단 반투명 미션 배너 */
 .hud-target {
   position: absolute;
-  top: 12px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
   display: none;
   align-items: center;
-  gap: 8px;
-  background: rgba(255, 253, 247, 0.96);
-  border: 3px solid var(--ink);
+  gap: 10px;
+  background: rgba(250, 252, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
-  padding: 6px 18px;
-  box-shadow: 0 4px 0 var(--ink);
-  font-size: clamp(16px, 2.2vw, 22px);
+  padding: 7px 20px;
+  box-shadow: 0 10px 26px rgba(20, 27, 42, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+  font-size: clamp(14px, 1.9vw, 18px);
   white-space: nowrap;
-  max-width: calc(100% - 24px);
+  max-width: calc(100% - 28px);
 }
 
 .cam.active .hud-target { display: flex; }
 
 .hud-dot {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 3px solid var(--ink);
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2), inset 0 -2px 4px rgba(0,0,0,0.18);
   flex-shrink: 0;
 }
 
-/* 화면 중앙 하단 대형 미션/성공 알림 팝업 배너 (음성과 동시 표출) */
+/* 화면 중앙 하단 반투명 글래스 알림 배너 */
 #missionCallout {
   position: absolute;
   left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%) translateY(16px) scale(0.92);
+  bottom: 20px;
+  transform: translateX(-50%) translateY(16px) scale(0.94);
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(255, 253, 247, 0.97);
-  border: 4px solid var(--ink);
+  gap: 14px;
+  background: rgba(252, 253, 255, 0.76);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   border-radius: 26px;
-  padding: 12px 22px;
-  box-shadow: 0 6px 0 var(--ink);
+  padding: 13px 24px;
+  box-shadow: 0 14px 32px rgba(18, 25, 40, 0.2), inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   max-width: calc(100% - 28px);
 }
 
@@ -253,43 +346,47 @@ h1 {
 }
 
 #missionCallout.win-banner {
-  background: #fff3bf;
-  border-color: #f08c00;
-  box-shadow: 0 6px 0 #f08c00;
+  background: linear-gradient(135deg, rgba(226, 252, 242, 0.85), rgba(255, 244, 224, 0.82));
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 34px rgba(56, 198, 156, 0.32), inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
 }
 
 .callout-dot {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 3.5px solid var(--ink);
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18);
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2), inset 0 -3px 5px rgba(0,0,0,0.18);
   flex-shrink: 0;
 }
 
 .callout-texts {
   display: flex;
   flex-direction: column;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .callout-sub {
-  font-size: 13px;
-  color: #5f3dc4;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4664a8;
 }
 
 .callout-main {
-  font-size: clamp(20px, 3vw, 28px);
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 700;
   color: var(--ink);
 }
 
-/* 종료 팝업 */
+/* 종료 모달 (Liquid Glass) */
 #end {
   position: absolute;
   inset: 0;
   display: none;
   place-items: center;
-  background: rgba(37, 48, 76, 0.85);
+  background: rgba(24, 30, 44, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 5;
   padding: 16px;
 }
@@ -297,53 +394,78 @@ h1 {
 #end.show { display: grid; }
 
 #end .modal {
-  background: var(--paper);
-  border: 5px solid var(--ink);
-  border-radius: 30px;
-  padding: 22px 28px;
+  background: rgba(248, 250, 254, 0.84);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 32px;
+  padding: 26px 30px;
   text-align: center;
-  box-shadow: 0 8px 0 var(--coral);
+  box-shadow: 0 20px 44px rgba(18, 24, 38, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.98);
   max-width: 380px;
   width: 100%;
 }
 
-#end h2 { margin: 0 0 8px; font-size: 32px; font-weight: 400; color: var(--coral-dark); }
-#stars { font-size: 42px; margin: 8px 0; letter-spacing: 4px; }
-#res { font-size: 21px; margin: 8px 0 16px; }
+#end h2 { margin: 0 0 8px; font-size: 26px; font-weight: 700; color: var(--ink); }
+#stars { font-size: 36px; margin: 10px 0; letter-spacing: 5px; }
+#res { font-size: 18px; font-weight: 600; margin: 8px 0 18px; color: var(--ink-soft); }
 
-/* 코치 말풍선 */
+/* 코치 말풍선 (레퍼런스 이미지 우측 상단 Liquid Glass 말풍선 스타일 반영) */
 .bub {
+  position: relative;
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
-  background: var(--paper);
-  border: 4px solid var(--ink);
+  background: var(--glass-panel);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1.5px solid var(--glass-border);
   border-radius: 24px;
-  padding: 10px 16px;
-  box-shadow: 0 5px 0 var(--ink);
-  min-height: 70px;
+  padding: 13px 18px;
+  box-shadow: var(--shadow-glass);
+  min-height: 68px;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.bub::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 1.5px solid var(--glass-border);
+  border-top: 1.5px solid var(--glass-border);
+  transform: rotate(45deg);
+  border-top-left-radius: 3px;
 }
 
 .bub .avatar {
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: #ffe8cc;
-  border: 3px solid var(--ink);
+  background: var(--glow-blue-bg);
+  border: 1.5px solid var(--glow-blue-border);
+  box-shadow: var(--glow-blue-shadow);
   display: grid;
   place-items: center;
-  font-size: 32px;
+  color: #3460c4;
   flex-shrink: 0;
 }
 
 .bub p {
   margin: 0;
-  font-size: clamp(15px, 2.1vw, 21px);
-  line-height: 1.38;
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
 }
 
 .bub.win {
-  background: #fff3bf;
+  background: var(--glow-mint-bg);
+  border-color: var(--glow-mint-border);
+  box-shadow: var(--glow-mint-shadow);
 }
 
 /* 우측 컨트롤 패널 */
@@ -352,92 +474,182 @@ aside {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 2px 6px 16px 2px;
+  gap: 12px;
+  padding: 2px 6px 18px 2px;
 }
 
-aside::-webkit-scrollbar { width: 8px; }
-aside::-webkit-scrollbar-thumb { background: rgba(37,48,76,0.25); border-radius: 99px; }
+aside::-webkit-scrollbar { width: 6px; }
+aside::-webkit-scrollbar-thumb { background: rgba(89, 99, 119, 0.22); border-radius: 99px; }
 
+/* 반투명 유리 카드 (레퍼런스 우측 하단 폴더형 탭 느낌의 상단 라인 포인트) */
 .card {
-  background: var(--paper);
-  border: 4px solid var(--ink);
-  border-radius: 22px;
-  padding: 12px 14px;
-  box-shadow: 0 5px 0 var(--ink);
+  position: relative;
+  background: var(--glass-panel);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 26px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-glass);
 }
 
 .card h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 400;
+  margin: 0 0 11px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  color: var(--ink);
 }
 
+.card h3 .h-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--glass-gray);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 3px 8px rgba(34,41,56,0.06);
+  display: grid;
+  place-items: center;
+  color: #465775;
+}
+
+/* 기본 버튼: 회색 반투명 유리 스타일 */
 button {
-  border: 3px solid var(--ink);
-  border-radius: 18px;
-  background: #fff;
-  padding: 10px 12px;
-  font-size: 17px;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-gray);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 5px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink);
+  box-shadow: var(--shadow-glass);
+  transition: transform 0.16s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(246, 248, 252, 0.76);
 }
 
 button:active:not(:disabled) {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--ink);
+  transform: translateY(1px) scale(0.99);
 }
 
-button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
 button:focus-visible, select:focus-visible, input[type="range"]:focus-visible {
-  outline: 4px solid var(--grape);
+  outline: 3px solid rgba(116, 162, 255, 0.55);
   outline-offset: 2px;
 }
 
+/* 주요 액션 버튼 및 활성/설정 상태 은은한 라이팅 스타일 */
 .btn-cam {
-  background: var(--mint);
-  font-size: 21px;
   width: 100%;
-  padding: 12px;
+  padding: 13px 18px;
+  font-size: 16.5px;
+  background: var(--glass-gray);
+}
+
+/* 카메라 켜짐 상태: 은은한 블루 글래스 라이팅 */
+.btn-cam.lit {
+  background: var(--glow-blue-bg);
+  border-color: var(--glow-blue-border);
+  box-shadow: var(--glow-blue-shadow);
+  color: #20469b;
 }
 
 .btn-play {
-  background: var(--sun);
-  font-size: 21px;
   width: 100%;
-  margin-top: 8px;
-  padding: 12px;
+  margin-top: 10px;
+  padding: 13px 18px;
+  font-size: 16.5px;
+  background: var(--glass-gray);
+}
+
+/* 게임 시작 가능 / 진행 중: 은은한 민트 글래스 라이팅 */
+.btn-play:not(:disabled) {
+  background: var(--glow-mint-bg);
+  border-color: var(--glow-mint-border);
+  box-shadow: var(--glow-mint-shadow);
+  color: #115e49;
+}
+
+.btn-play.running-lit {
+  background: var(--glow-peach-bg);
+  border-color: var(--glow-peach-border);
+  box-shadow: var(--glow-peach-shadow);
+  color: #703e12;
+  opacity: 0.92;
 }
 
 .btn-guide {
-  background: #e5dbff;
-  font-size: 16px;
   width: 100%;
-  margin-top: 8px;
-  padding: 8px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  background: var(--glass-gray);
+  color: var(--ink-soft);
 }
 
 .btn-stop {
-  background: #ffc9c9;
-  font-size: 16px;
+  width: 100%;
+  font-size: 14.5px;
+  background: var(--glass-gray);
+  color: var(--ink-soft);
 }
 
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-stop:hover:not(:disabled) {
+  background: var(--glow-pink-bg);
+  border-color: var(--glow-pink-border);
+  box-shadow: var(--glow-pink-shadow);
+  color: #8f224b;
+}
 
+/* 일반 토글 버튼 (좌우 반전 등): 비활성 시 회색 반투명 -> 설정 시 은은한 라이팅 */
+.glass-toggle {
+  background: var(--glass-gray);
+  color: var(--ink-soft);
+}
+
+.glass-toggle.lit {
+  background: var(--glow-blue-bg);
+  border-color: var(--glow-blue-border);
+  box-shadow: var(--glow-blue-shadow);
+  color: #20469b;
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* 반투명 유리 드롭다운 셀렉트 */
 select {
   width: 100%;
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  padding: 8px 10px;
-  background: #fff;
-  font-size: 16px;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 10px 14px;
+  background: var(--glass-gray);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
+  box-shadow: var(--shadow-glass);
 }
 
-/* 사운드 & 볼륨 1~10단계 조절 UI */
+/* 사운드 & 볼륨 1~10단계 조절 UI (회색 반투명 기반 + 설정 시 은은한 라이팅) */
 .vol-group {
   display: flex;
   flex-direction: column;
@@ -445,56 +657,85 @@ select {
 }
 
 .vol-item {
-  background: #fff;
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  padding: 8px 10px;
+  background: rgba(226, 231, 240, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* 사운드 항목이 켜져(설정) 있을 때 카드 자체에 은은한 라이팅 */
+.vol-item.lit-blue {
+  background: linear-gradient(145deg, rgba(224, 236, 255, 0.56), rgba(244, 248, 255, 0.46));
+  border-color: rgba(182, 210, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(116, 162, 255, 0.14), inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+}
+
+.vol-item.lit-peach {
+  background: linear-gradient(145deg, rgba(255, 232, 212, 0.56), rgba(255, 248, 240, 0.46));
+  border-color: rgba(255, 206, 166, 0.85);
+  box-shadow: 0 6px 18px rgba(247, 168, 108, 0.14), inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
 }
 
 .vol-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .vol-toggle {
-  padding: 4px 10px;
-  font-size: 14.5px;
-  border-radius: 12px;
-  box-shadow: 0 3px 0 var(--ink);
-  background: #e6fcf5;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  border-radius: 999px;
+  background: var(--glass-gray);
+  color: var(--ink-soft);
 }
 
-.vol-toggle.off {
-  background: #f1f3f5;
-  color: #868e96;
+/* 켜짐 상태 버튼: 회색 반투명에서 은은하게 라이팅된 버튼으로 전환 */
+.vol-toggle.lit-blue {
+  background: var(--glow-blue-bg);
+  border-color: var(--glow-blue-border);
+  box-shadow: var(--glow-blue-shadow);
+  color: #1f469c;
+}
+
+.vol-toggle.lit-peach {
+  background: var(--glow-peach-bg);
+  border-color: var(--glow-peach-border);
+  box-shadow: var(--glow-peach-shadow);
+  color: #784110;
 }
 
 .vol-badge {
-  background: var(--sun);
-  border: 2px solid var(--ink);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 14px;
-  min-width: 58px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-width: 54px;
   text-align: center;
+  color: var(--ink);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 2px 6px rgba(34,41,56,0.06);
 }
 
 .vol-slider-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .vol-step-btn {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border-radius: 10px;
-  font-size: 16px;
-  box-shadow: 0 2px 0 var(--ink);
+  border-radius: 50%;
+  font-size: 14px;
+  background: rgba(244, 247, 252, 0.72);
+  box-shadow: 0 3px 8px rgba(34, 41, 56, 0.08), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -504,115 +745,157 @@ input[type="range"].vol-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 12px;
-  background: #e9ecef;
-  border: 2.5px solid var(--ink);
+  height: 10px;
+  background: rgba(206, 214, 228, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
   cursor: pointer;
   margin: 0;
+  box-shadow: inset 0 1.5px 3px rgba(34, 41, 56, 0.12);
 }
 
 input[type="range"].vol-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--grape);
-  border: 2.5px solid var(--ink);
+  background: linear-gradient(145deg, #ffffff 0%, #dfe9ff 100%);
+  border: 1.5px solid #9abaff;
+  box-shadow: 0 3px 10px rgba(82, 134, 240, 0.35), inset 0 1.5px 2px #ffffff;
   cursor: pointer;
 }
 
 input[type="range"].vol-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--grape);
-  border: 2.5px solid var(--ink);
+  background: linear-gradient(145deg, #ffffff 0%, #dfe9ff 100%);
+  border: 1.5px solid #9abaff;
+  box-shadow: 0 3px 10px rgba(82, 134, 240, 0.35), inset 0 1.5px 2px #ffffff;
   cursor: pointer;
 }
 
-/* 감지된 음식 뱃지 영역 */
+/* 감지된 음식 유리 뱃지 */
 .detected-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 9px;
 }
 
 .food-pill {
-  font-size: 13px;
-  padding: 3px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 2px solid var(--ink);
-  background: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 10px rgba(34, 41, 56, 0.06), inset 0 1px 1px rgba(255,255,255,0.95);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  color: var(--ink);
 }
 
 .food-pill .pdot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid rgba(255,255,255,0.9);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
 }
 
-/* 자세 체크리스트 */
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+/* 자세 체크리스트 (미완료: 회색 반투명 -> 완료 시 은은한 민트 라이팅) */
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 li {
-  font-size: 14.5px;
+  font-size: 13.5px;
+  font-weight: 500;
   display: flex;
-  gap: 8px;
+  gap: 9px;
   align-items: center;
-  padding: 5px 8px;
-  border-radius: 12px;
-  background: #f8f9fa;
-  border: 2px solid transparent;
-}
-li i { font-style: normal; width: 22px; text-align: center; font-size: 16px; }
-li.ok {
-  background: #e6fcf5;
-  border-color: #38d9a9;
-  color: #087f5b;
+  padding: 7px 11px;
+  border-radius: 16px;
+  background: rgba(226, 231, 240, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: var(--ink-soft);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-/* 그림 젓가락 사용법 가이드 모달 */
+li .chk-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(180, 190, 208, 0.5);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: transparent;
+  transition: all 0.25s ease;
+}
+
+li.ok {
+  background: var(--glow-mint-bg);
+  border-color: var(--glow-mint-border);
+  box-shadow: 0 5px 14px rgba(72, 207, 168, 0.18), inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+  color: #115e49;
+  font-weight: 600;
+}
+
+li.ok .chk-dot {
+  background: #ffffff;
+  border-color: #7ee2c1;
+  color: #169c78;
+  box-shadow: 0 2px 6px rgba(22, 156, 120, 0.25);
+}
+
+/* 그림 젓가락 사용법 가이드 모달 (Liquid Glass) */
 #guideModal {
   position: fixed;
   inset: 0;
   display: none;
   place-items: center;
-  background: rgba(37, 48, 76, 0.82);
+  background: rgba(26, 33, 48, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   z-index: 20;
   padding: 16px;
 }
 #guideModal.show { display: grid; }
 .guide-box {
-  background: var(--paper);
-  border: 5px solid var(--ink);
-  border-radius: 28px;
-  padding: 20px;
+  background: rgba(248, 250, 254, 0.86);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  padding: 22px;
   max-width: 520px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 8px 0 var(--grape);
+  box-shadow: 0 24px 48px rgba(22, 29, 44, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.98);
 }
 .guide-box h2 {
-  margin: 0 0 12px;
-  font-size: 24px;
-  font-weight: 400;
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
   text-align: center;
   color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 .guide-diagram {
-  background: #fffdf9;
-  border: 3px solid var(--ink);
-  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
   padding: 10px 8px;
   margin-bottom: 12px;
   text-align: center;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.9);
 }
 .guide-steps {
   display: grid;
@@ -620,44 +903,63 @@ li.ok {
   margin-bottom: 14px;
 }
 .g-step {
-  background: #fff;
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  padding: 9px 12px;
-  font-size: 14.5px;
-  line-height: 1.45;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
-.g-step b { color: #5f3dc4; }
+.g-step b { color: var(--ink); }
 .g-step .badge-num {
   display: inline-block;
-  background: var(--sun);
-  border: 2px solid var(--ink);
+  background: var(--glow-blue-bg);
+  border: 1px solid var(--glow-blue-border);
   border-radius: 999px;
-  padding: 0 7px;
-  font-size: 13px;
-  margin-right: 4px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #20469b;
+  margin-right: 6px;
 }
 
+/* 유리 캡슐 프로그레스 바 */
 .bar {
-  height: 14px;
-  border: 3px solid var(--ink);
+  height: 11px;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
   border-radius: 999px;
-  background: #fff;
+  background: rgba(206, 214, 228, 0.5);
   overflow: hidden;
+  box-shadow: inset 0 1.5px 3px rgba(34, 41, 56, 0.1);
 }
 
 .bar div {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--sun), #ffa94d);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #91b8ff, #6599ff);
+  box-shadow: 0 0 10px rgba(101, 153, 255, 0.45);
+  transition: width 0.2s ease;
 }
 
 .bar.mint div {
-  background: linear-gradient(90deg, #63e6be, #20c997);
+  background: linear-gradient(90deg, #68e3be, #34c79b);
+  box-shadow: 0 0 10px rgba(52, 199, 155, 0.45);
 }
 
-.mini { font-size: 13px; line-height: 1.45; color: #495057; margin-top: 6px; }
-#log { font-size: 11px; max-height: 85px; overflow: auto; margin-top: 6px; background: #f1f3f5; padding: 6px; border-radius: 8px; }
+.mini { font-size: 12.5px; line-height: 1.48; color: var(--ink-soft); margin-top: 6px; }
+#log {
+  font-size: 11px;
+  max-height: 85px;
+  overflow: auto;
+  margin-top: 8px;
+  background: rgba(224, 230, 240, 0.55);
+  border: 1px solid rgba(255,255,255,0.7);
+  padding: 7px 9px;
+  border-radius: 12px;
+  color: var(--ink-soft);
+}
 
 @media (orientation: portrait) {
   body, body.mode-portrait {
@@ -675,12 +977,12 @@ li.ok {
   }
   header {
     justify-content: space-between;
-    padding: 8px 12px;
+    padding: 9px 14px;
     gap: 8px;
     min-width: 0;
   }
   h1 {
-    font-size: clamp(17px, 4.5vw, 22px);
+    font-size: clamp(16px, 4.2vw, 20px);
     flex: 0 1 auto;
   }
   .play {
@@ -712,7 +1014,7 @@ li.ok {
     max-width: 100vw;
     height: 100vh;
     height: 100dvh;
-    grid-template-columns: minmax(0, 1fr) clamp(275px, 30vw, 370px);
+    grid-template-columns: minmax(0, 1fr) clamp(285px, 31vw, 380px);
     grid-template-rows: auto minmax(0, 1fr);
   }
   .cam, body.mode-landscape .cam {
@@ -729,26 +1031,39 @@ li.ok {
 <body>
 <div class="app">
   <header>
-    <h1>🐰 콕콕 젓가락 대모험 <span class="badge-ver">v2.1</span></h1>
+    <h1>
+      <span class="brand-orb" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 3l14 14M9 3l10 14"/><circle cx="6.5" cy="17.5" r="2.5"/></svg>
+      </span>
+      콕콕 젓가락 대모험
+      <span class="badge-ver">v2.2</span>
+    </h1>
     <div class="header-chips">
-      <span class="chip">⭐ <span id="score">0</span>점</span>
-      <span class="chip timer" id="tchip">⏱ <span id="time">01:00</span></span>
+      <span class="chip">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="score">0</span>점
+      </span>
+      <span class="chip timer" id="tchip">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        <span id="time">01:00</span>
+      </span>
     </div>
   </header>
 
   <section class="play">
     <div class="cam" id="camBox">
       <div class="hud-target" id="hudTgt">
-        <span>🎯 이번 미션:</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>이번 미션:</span>
         <span class="hud-dot" id="hudDot"></span>
         <b id="hudName">음식을 찾고 있어요</b>
       </div>
 
-      <!-- 화면과 음성으로 동시에 미션 및 색상별 성공을 알려주는 카드 배너 -->
+      <!-- 화면과 음성으로 동시에 미션 및 색상별 성공을 알려주는 반투명 글래스 배너 -->
       <div id="missionCallout" role="status" aria-live="polite">
         <span class="callout-dot" id="calloutDot"></span>
         <div class="callout-texts">
-          <span class="callout-sub" id="calloutSub">새로운 미션!</span>
+          <span class="callout-sub" id="calloutSub">새로운 미션</span>
           <b class="callout-main" id="calloutMain">빨간색 음식을 들어 올려 보세요!</b>
         </div>
       </div>
@@ -759,111 +1074,166 @@ li.ok {
 
         <div id="ph">
           <div>
-            <span class="cam-icon">📷</span><br>
-            <b>‘카메라 켜기’</b>를 눌러서 같이 놀아요!<br>
-            <small style="opacity:0.85">매트 위에 색깔 음식을 놓고 비춰 주세요</small>
+            <div class="cam-orb" aria-hidden="true">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <b>‘카메라 켜기’</b>를 눌러서 같이 놀아요<br>
+            <small style="opacity:0.78">매트 위에 색깔 음식을 놓고 비춰 주세요</small>
           </div>
         </div>
 
         <div id="end">
           <div class="modal">
-            <h2>🏆 오늘 놀이 끝!</h2>
+            <h2>오늘 놀이 끝!</h2>
             <div id="stars"></div>
             <p id="res"></p>
-            <button class="btn-play" id="again">🔄 한 번 더 해볼까요?</button>
+            <button class="btn-play" id="again">
+              <svg class="ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              한 번 더 해볼까요?
+            </button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Liquid Glass 말풍선 -->
     <div class="bub" id="bub">
-      <div class="avatar">🐰</div>
+      <div class="avatar" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 10V5a2 2 0 0 1 4 0v5"/><path d="M13 10V4a2 2 0 0 1 4 0v6"/><circle cx="12" cy="15" r="6"/><circle cx="10" cy="14" r="0.8" fill="currentColor"/><circle cx="14" cy="14" r="0.8" fill="currentColor"/></svg>
+      </div>
       <p id="msg">안녕! 나는 토끼 선생님 콕콕이야. 카메라를 켜고 같이 젓가락 연습해 볼까?</p>
     </div>
   </section>
 
   <aside>
-    <button class="btn-cam" id="start">📷 카메라 켜기</button>
+    <button class="btn-cam" id="start">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span id="startLbl">카메라 켜기</span>
+    </button>
 
     <div class="card">
-      <h3>🎮 놀이 설정</h3>
+      <h3>
+        <span class="h-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg></span>
+        놀이 설정
+      </h3>
       <select id="dur" aria-label="제한시간">
-        <option value="30">⏱ 30초 짧은 놀이</option>
-        <option value="60" selected>⏱ 1분 기본 놀이</option>
-        <option value="120">⏱ 2분 신나는 놀이</option>
+        <option value="30">30초 짧은 놀이</option>
+        <option value="60" selected>1분 기본 놀이</option>
+        <option value="120">2분 신나는 놀이</option>
       </select>
-      <button class="btn-play" id="play" disabled>▶ 게임 시작!</button>
+      <button class="btn-play" id="play" disabled>
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span id="playLbl">게임 시작!</span>
+      </button>
       <div class="mini" id="vis">카메라에 보이는 색깔 음식만 미션으로 나와요!</div>
       <div class="detected-pills" id="pills"></div>
     </div>
 
-    <!-- 코멘트 및 배경음악 1~10단계 볼륨 조절 카드 -->
+    <!-- 코멘트 및 배경음악 1~10단계 볼륨 조절 카드 (회색 반투명 + 설정 시 은은한 라이팅) -->
     <div class="card">
-      <h3>🔊 소리·볼륨 조절 (1~10단계)</h3>
+      <h3>
+        <span class="h-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+        소리·볼륨 조절 (1~10단계)
+      </h3>
       <div class="vol-group">
-        <div class="vol-item">
+        <div class="vol-item lit-blue" id="voiceItem">
           <div class="vol-head">
-            <button type="button" class="vol-toggle" id="voiceB">🗣️ 코멘트 켜짐</button>
+            <button type="button" class="vol-toggle lit-blue" id="voiceB">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span id="voiceBLbl">코멘트 켜짐</span>
+            </button>
             <span class="vol-badge" id="voiceVolLbl">8단계</span>
           </div>
           <div class="vol-slider-row">
-            <button type="button" class="vol-step-btn" id="voiceDown" aria-label="코멘트 볼륨 낮추기">−</button>
+            <button type="button" class="vol-step-btn" id="voiceDown" aria-label="코멘트 볼륨 낮추기">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
             <input type="range" class="vol-range" id="voiceVol" min="1" max="10" step="1" value="8" aria-label="코멘트 볼륨 1에서 10단계">
-            <button type="button" class="vol-step-btn" id="voiceUp" aria-label="코멘트 볼륨 높이기">+</button>
+            <button type="button" class="vol-step-btn" id="voiceUp" aria-label="코멘트 볼륨 높이기">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
 
-        <div class="vol-item">
+        <div class="vol-item lit-peach" id="bgmItem">
           <div class="vol-head">
-            <button type="button" class="vol-toggle" id="bgmB">🎵 배경음악 켜짐</button>
+            <button type="button" class="vol-toggle lit-peach" id="bgmB">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span id="bgmBLbl">배경음악 켜짐</span>
+            </button>
             <span class="vol-badge" id="bgmVolLbl">4단계</span>
           </div>
           <div class="vol-slider-row">
-            <button type="button" class="vol-step-btn" id="bgmDown" aria-label="배경음악 볼륨 낮추기">−</button>
+            <button type="button" class="vol-step-btn" id="bgmDown" aria-label="배경음악 볼륨 낮추기">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
             <input type="range" class="vol-range" id="bgmVol" min="1" max="10" step="1" value="4" aria-label="배경음악 볼륨 1에서 10단계">
-            <button type="button" class="vol-step-btn" id="bgmUp" aria-label="배경음악 볼륨 높이기">+</button>
+            <button type="button" class="vol-step-btn" id="bgmUp" aria-label="배경음악 볼륨 높이기">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h3>🚀 들어올리기 &amp; 6점 젓가락 인식</h3>
-      <div class="mini" id="dotInfo">🔍 젓가락 양쪽 끝 6개 점 마커 탐색 중</div>
+      <h3>
+        <span class="h-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        들어올리기 &amp; 6점 젓가락 인식
+      </h3>
+      <div class="mini" id="dotInfo">젓가락 양쪽 끝 6개 점 마커 탐색 중</div>
       <div class="mini" id="st" style="margin-top:4px">준비하고 있어요</div>
-      <div class="bar mint" style="margin-top:6px"><div id="gbar"></div></div>
+      <div class="bar mint" style="margin-top:8px"><div id="gbar"></div></div>
     </div>
 
     <div class="card">
-      <h3>🥢 올바른 젓가락 사용법</h3>
+      <h3>
+        <span class="h-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        올바른 젓가락 사용법
+      </h3>
       <ul>
-        <li id="c1"><i>⭕</i>① 엄지·검지 사이에 끼워 약지 첫관절 받치기</li>
-        <li id="c2"><i>⭕</i>② 엄지·검지·중지로 위쪽 젓가락 가볍게 쥐기</li>
-        <li id="c3"><i>⭕</i>③ 엄지를 검지 첫관절 부근에 살짝 대기</li>
-        <li id="c4"><i>⭕</i>④ 끝을 가지런히 맞추고 위쪽만 움직이기</li>
+        <li id="c1"><span class="chk-dot"><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>① 엄지·검지 사이에 끼워 약지 첫관절 받치기</li>
+        <li id="c2"><span class="chk-dot"><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>② 엄지·검지·중지로 위쪽 젓가락 가볍게 쥐기</li>
+        <li id="c3"><span class="chk-dot"><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>③ 엄지를 검지 첫관절 부근에 살짝 대기</li>
+        <li id="c4"><span class="chk-dot"><svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>④ 끝을 가지런히 맞추고 위쪽만 움직이기</li>
       </ul>
-      <div class="bar" style="margin-top:8px"><div id="pbar"></div></div>
+      <div class="bar" style="margin-top:10px"><div id="pbar"></div></div>
       <div class="mini" id="pt">자세 점수 0 / 4</div>
-      <button class="btn-guide" id="openGuide">📖 올바른 젓가락 사용법 보기</button>
+      <button class="btn-guide" id="openGuide">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        올바른 젓가락 사용법 보기
+      </button>
     </div>
 
     <div class="row">
-      <button id="mirrorB">🪞 좌우 반전</button>
-      <button id="retry">🔄 AI 다시</button>
+      <button class="glass-toggle" id="mirrorB">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span id="mirrorLbl">좌우 반전</span>
+      </button>
+      <button id="retry">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        AI 다시
+      </button>
     </div>
-    <button class="btn-stop" id="stop" style="width:100%">⏹ 카메라 끄기</button>
+    <button class="btn-stop" id="stop">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+      카메라 끄기
+    </button>
 
     <details class="card">
-      <summary style="cursor:pointer">⚙️ 선생님·부모님 안내</summary>
-      <label class="mini" style="display:block;margin-top:8px">
+      <summary style="cursor:pointer;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px;">
+        <span class="h-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        선생님·부모님 안내
+      </summary>
+      <label class="mini" style="display:block;margin-top:10px">
         카메라-매트 높이 (cm)
-        <input id="mount" type="number" min="25" max="120" value="55" style="width:100%;margin-top:4px;padding:6px;border:2px solid var(--ink);border-radius:10px">
+        <input id="mount" type="number" min="25" max="120" value="55" style="width:100%;margin-top:4px;padding:7px 10px;border:1.5px solid var(--glass-border);border-radius:14px;background:var(--glass-gray)">
       </label>
       <label class="mini" style="display:block;margin-top:8px">
-        🔋 배터리·발열 절약 모드
-        <select id="ecoMode" style="margin-top:4px;padding:6px;font-size:14px">
-          <option value="eco" selected>🌿 절전 모드 (저발열·배터리 보호 추천)</option>
-          <option value="normal">⚡ 일반 모드 (부드러운 화면)</option>
+        배터리·발열 절약 모드
+        <select id="ecoMode" style="margin-top:4px;padding:7px 10px;font-size:13.5px">
+          <option value="eco" selected>절전 모드 (저발열·배터리 보호 추천)</option>
+          <option value="normal">일반 모드 (부드러운 화면)</option>
         </select>
       </label>
       <div class="mini">
@@ -880,55 +1250,58 @@ li.ok {
 <!-- 올바른 젓가락 사용법 보기 모달 -->
 <div id="guideModal">
   <div class="guide-box">
-    <h2>🥢 올바른 젓가락 사용법 보기</h2>
+    <h2>
+      <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      올바른 젓가락 사용법 보기
+    </h2>
     <div class="guide-diagram">
       <svg viewBox="0 0 460 225" width="100%" height="195" aria-label="올바른 젓가락 파지법 상세 그림">
-        <rect x="6" y="6" width="448" height="213" rx="14" fill="#fffdf9" stroke="#e9ecef" stroke-width="2"/>
+        <rect x="6" y="6" width="448" height="213" rx="14" fill="rgba(255,255,255,0.75)" stroke="rgba(180,190,208,0.45)" stroke-width="1.5"/>
         <!-- 위쪽 젓가락 -->
-        <polygon points="48,68 410,96 410,103 48,73" fill="#e03131" stroke="#25304c" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="48,68 410,96 410,103 48,73" fill="#ff6b6b" stroke="#222938" stroke-width="1.8" stroke-linejoin="round"/>
         <!-- 아래쪽 젓가락 -->
-        <polygon points="48,118 410,121 410,128 48,123" fill="#c92a2a" stroke="#25304c" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="48,118 410,121 410,128 48,123" fill="#fa5252" stroke="#222938" stroke-width="1.8" stroke-linejoin="round"/>
         <!-- 손목 및 손등 윤곽 -->
-        <path d="M295,212 L282,155 Q274,132 252,115 L235,88 Q232,72 248,68 Q272,64 298,82 L322,112 L345,165 L355,212 Z" fill="#ffe3d3" stroke="#25304c" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M295,212 L282,155 Q274,132 252,115 L235,88 Q232,72 248,68 Q272,64 298,82 L322,112 L345,165 L355,212 Z" fill="#ffe3d3" stroke="#222938" stroke-width="2" stroke-linejoin="round"/>
         <!-- 중지 -->
-        <path d="M250,96 L202,94 Q190,98 194,108 L248,112" fill="#ffd8c2" stroke="#25304c" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M250,96 L202,94 Q190,98 194,108 L248,112" fill="#ffd8c2" stroke="#222938" stroke-width="2" stroke-linecap="round"/>
         <!-- 약지 -->
-        <path d="M255,116 L210,122 Q200,128 206,136 L256,132" fill="#ffd8c2" stroke="#25304c" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M255,116 L210,122 Q200,128 206,136 L256,132" fill="#ffd8c2" stroke="#222938" stroke-width="2" stroke-linecap="round"/>
         <!-- 새끼손가락 -->
-        <path d="M262,135 L232,143 Q225,148 230,155 L264,149" fill="#ffd8c2" stroke="#25304c" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M262,135 L232,143 Q225,148 230,155 L264,149" fill="#ffd8c2" stroke="#222938" stroke-width="2" stroke-linecap="round"/>
         <!-- 검지 -->
-        <path d="M276,78 L224,72 Q208,73 210,84 L256,92" fill="#ffe3d3" stroke="#25304c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M276,78 L224,72 Q208,73 210,84 L256,92" fill="#ffe3d3" stroke="#222938" stroke-width="2" stroke-linecap="round"/>
         <!-- 엄지 -->
-        <path d="M286,152 L252,102 Q245,86 258,82 Q270,80 278,96 L305,142" fill="#ffe3d3" stroke="#25304c" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M253,86 Q261,83 266,91 L258,95 Q252,92 253,86 Z" fill="#ffc9c9" stroke="#25304c" stroke-width="1.6"/>
+        <path d="M286,152 L252,102 Q245,86 258,82 Q270,80 278,96 L305,142" fill="#ffe3d3" stroke="#222938" stroke-width="2" stroke-linecap="round"/>
+        <path d="M253,86 Q261,83 266,91 L258,95 Q252,92 253,86 Z" fill="#ffc9c9" stroke="#222938" stroke-width="1.4"/>
         <!-- 끝부분 개폐 화살표 -->
-        <path d="M40,66 Q32,96 40,125" fill="none" stroke="#f03e3e" stroke-width="2.5" stroke-dasharray="3,3"/>
+        <path d="M40,66 Q32,96 40,125" fill="none" stroke="#f03e3e" stroke-width="2.2" stroke-dasharray="3,3"/>
         <polygon points="40,63 36,70 44,70" fill="#f03e3e"/>
         <polygon points="40,128 36,121 44,121" fill="#f03e3e"/>
 
-        <text x="14" y="34" font-size="12.5" fill="#25304c">① 위쪽 젓가락만을</text>
-        <text x="26" y="49" font-size="12.5" fill="#25304c">움직인다.</text>
+        <text x="14" y="34" font-size="12" fill="#222938">① 위쪽 젓가락만을</text>
+        <text x="26" y="49" font-size="12" fill="#222938">움직인다.</text>
 
-        <text x="145" y="24" font-size="12.5" fill="#25304c">② 엄지·집게·중지손가락으로</text>
-        <text x="160" y="39" font-size="12.5" fill="#25304c">위쪽 젓가락을 가볍게 쥔다.</text>
-        <line x1="215" y1="45" x2="215" y2="70" stroke="#f03e3e" stroke-width="2" stroke-dasharray="2,2"/>
+        <text x="145" y="24" font-size="12" fill="#222938">② 엄지·집게·중지손가락으로</text>
+        <text x="160" y="39" font-size="12" fill="#222938">위쪽 젓가락을 가볍게 쥔다.</text>
+        <line x1="215" y1="45" x2="215" y2="70" stroke="#f03e3e" stroke-width="1.8" stroke-dasharray="2,2"/>
 
-        <text x="305" y="28" font-size="12.5" fill="#25304c">③ 엄지는 집게손가락의</text>
-        <text x="305" y="43" font-size="12.5" fill="#25304c">제일관절 부근에 살짝 댄다.</text>
-        <line x1="302" y1="45" x2="268" y2="80" stroke="#f03e3e" stroke-width="2" stroke-dasharray="2,2"/>
+        <text x="305" y="28" font-size="12" fill="#222938">③ 엄지는 집게손가락의</text>
+        <text x="305" y="43" font-size="12" fill="#222938">제일관절 부근에 살짝 댄다.</text>
+        <line x1="302" y1="45" x2="268" y2="80" stroke="#f03e3e" stroke-width="1.8" stroke-dasharray="2,2"/>
 
-        <text x="54" y="99" font-size="12" fill="#c92a2a">끝부분을 가지런히 정돈!</text>
+        <text x="54" y="99" font-size="11.5" fill="#c92a2a">끝부분을 가지런히 정돈!</text>
 
-        <text x="362" y="148" font-size="12" fill="#25304c">뒤쪽은 1cm 정도</text>
-        <text x="362" y="163" font-size="12" fill="#25304c">비어져 나온다.</text>
+        <text x="362" y="148" font-size="11.5" fill="#222938">뒤쪽은 1cm 정도</text>
+        <text x="362" y="163" font-size="11.5" fill="#222938">비어져 나온다.</text>
 
-        <text x="42" y="168" font-size="12.5" fill="#25304c">④ 약지손가락의 제일관절</text>
-        <text x="56" y="183" font-size="12.5" fill="#25304c">부근에 가볍게 올려 놓는다.</text>
-        <line x1="168" y1="156" x2="205" y2="132" stroke="#f03e3e" stroke-width="2" stroke-dasharray="2,2"/>
+        <text x="42" y="168" font-size="12" fill="#222938">④ 약지손가락의 제일관절</text>
+        <text x="56" y="183" font-size="12" fill="#222938">부근에 가볍게 올려 놓는다.</text>
+        <line x1="168" y1="156" x2="205" y2="132" stroke="#f03e3e" stroke-width="1.8" stroke-dasharray="2,2"/>
 
-        <text x="145" y="203" font-size="12.5" fill="#25304c">⑤ 엄지손가락과 집게손가락</text>
-        <text x="160" y="217" font-size="12.5" fill="#25304c">사이에 끼워 고정한다.</text>
-        <line x1="242" y1="188" x2="282" y2="126" stroke="#f03e3e" stroke-width="2" stroke-dasharray="2,2"/>
+        <text x="145" y="203" font-size="12" fill="#222938">⑤ 엄지손가락과 집게손가락</text>
+        <text x="160" y="217" font-size="12" fill="#222938">사이에 끼워 고정한다.</text>
+        <line x1="242" y1="188" x2="282" y2="126" stroke="#f03e3e" stroke-width="1.8" stroke-dasharray="2,2"/>
       </svg>
     </div>
 
@@ -938,7 +1311,10 @@ li.ok {
       <div class="g-step"><span class="badge-num">3단계</span><b>엄지 위치 맞추기:</b> 엄지손가락 끝은 <b>집게손가락(검지)의 제일관절 부근</b>에 힘을 빼고 살짝 대어 줍니다.</div>
       <div class="g-step"><span class="badge-num">4단계</span><b>끝부분 정돈 &amp; 움직이기:</b> 젓가락 뒤쪽은 <b>1cm 정도</b> 여유가 나오게 잡고, 앞쪽 끝부분을 가지런히 정돈한 뒤 <b>아래쪽은 고정하고 위쪽 젓가락만을 움직여</b> 음식을 집어요!</div>
     </div>
-    <button class="btn-play" id="closeGuide">👍 알겠어요! 연습하러 가기</button>
+    <button class="btn-play" id="closeGuide">
+      <svg class="ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      알겠어요! 연습하러 가기
+    </button>
   </div>
 </div>
 
@@ -956,22 +1332,21 @@ const WASM_URLS = [
 ];
 
 const COL = {
-  red:    ['빨강 🍎', '#ff5d5d', '빨간색', '을'],
-  blue:   ['파랑 🫐', '#4aa3ff', '파란색', '을'],
-  green:  ['초록 🥦', '#3ccf7e', '초록색', '을'],
-  yellow: ['노랑 🍌', '#ffd23f', '노란색', '을'],
-  purple: ['보라 🍇', '#b57bff', '보라색', '을']
+  red:    ['빨강', '#ff5d5d', '빨간색', '을'],
+  blue:   ['파랑', '#4aa3ff', '파란색', '을'],
+  green:  ['초록', '#3ccf7e', '초록색', '을'],
+  yellow: ['노랑', '#ffd23f', '노란색', '을'],
+  purple: ['보라', '#b57bff', '보라색', '을']
 };
 const KEYS = Object.keys(COL);
 
-// 6개 검은 점 마커 정밀 검출을 위한 고해상도 분석 버퍼 (480x270)
 let FW = 480, FH = 270, W = 640, H = 360;
 let mask, lumBuf, satBuf, dotVisited;
 let stream = null, det = null, aiBusy = false, running = false, pausedByHidden = false;
 let voiceOn = true, voiceOK = false, voiceLevel = 8, mirrorOn = false;
 let bgmOn = true, bgmLevel = 4, audioCtx = null, bgmGain = null, bgmTimer = null, bgmStep = 0;
 let session = false, endAt = 0, dur = 60, score = 0, wins = 0, streak = 0;
-let target = null, lastWin = null, phase = 'READY'; // 'READY' | 'GRIP' | 'CELEBRATE'
+let target = null, lastWin = null, phase = 'READY';
 let baseArea = 0, basePos = null, bf = 0, gc = 0, lf = 0, anchor = null, gripAt = 0, lastNear = 0, lostAt = 0, cool = 0;
 let hand = null, lastFrame = 0, lastRender = 0, lastTimerSec = -1, lastSay = 0, lastKey = '', lastCoach = 0, coachIdx = 0;
 let nextPromptTimer = null;
@@ -1020,14 +1395,12 @@ const BGM_BASS = [
 
 function getBgmTargetGain(isSpeaking) {
   if (!bgmOn) return 0.0001;
-  // 1~10단계를 0.012 ~ 0.14 범위의 부드러운 게인으로 매핑
   const base = 0.012 + ((bgmLevel - 1) / 9) * 0.128;
   return isSpeaking ? Math.max(0.004, base * 0.30) : base;
 }
 
 function getVoiceGainVolume() {
   if (!voiceOn) return 0;
-  // 1~10단계를 0.1 ~ 1.0 볼륨으로 매핑
   return Math.max(0.1, Math.min(1.0, voiceLevel / 10));
 }
 
@@ -1184,7 +1557,6 @@ function unlock() {
   } catch {}
 }
 
-// say 함수에 onComplete 콜백 지원: 멘트가 완전히 끝난 뒤 다음 미션 실행 가능
 function say(t, key, urgent, onComplete = null) {
   msg(t, urgent && key === 'win');
 
@@ -1239,7 +1611,6 @@ function say(t, key, urgent, onComplete = null) {
 
     if (key === 'win') activeWinUtterance = u;
 
-    // 일부 모바일 브라우저에서 onend가 누락될 경우를 대비한 안전 타임아웃
     if (typeof onComplete === 'function') {
       speechFallbackTimer = setTimeout(finishSpeech, estimateSpeechMs + 2200);
     }
@@ -1259,7 +1630,7 @@ function say(t, key, urgent, onComplete = null) {
 function announceColorMission(colorKey, isFirst = false) {
   if (!colorKey || !COL[colorKey]) return;
   const [, , colorName] = COL[colorKey];
-  const subLabel = isFirst ? '첫 번째 미션이에요!' : '다음 미션이에요!';
+  const subLabel = isFirst ? '첫 번째 미션' : '다음 미션';
   const bannerMain = `${colorName} 음식을 들어 올려 보세요!`;
   const spokenText = isFirst
     ? `자, 시작해 볼까요? 이번엔 ${colorName} 음식을 젓가락으로 집어서 살짝 들어 올려 보세요!`
@@ -1270,17 +1641,20 @@ function announceColorMission(colorKey, isFirst = false) {
   say(spokenText, 'mission_' + colorKey, true);
 }
 
-// 볼륨 UI 업데이트 및 이벤트 바인딩 (1~10단계)
+// 볼륨 및 설정 상태 라이팅 UI 동기화
 function syncVolumeUI() {
   $('voiceVol').value = voiceLevel;
   $('voiceVolLbl').textContent = `${voiceLevel}단계`;
-  $('voiceB').textContent = voiceOn ? '🗣️ 코멘트 켜짐' : '🔇 코멘트 끔';
-  $('voiceB').classList.toggle('off', !voiceOn);
+  $('voiceBLbl').textContent = voiceOn ? '코멘트 켜짐' : '코멘트 끔';
+  $('voiceB').classList.toggle('lit-blue', voiceOn);
+  $('voiceItem').classList.toggle('lit-blue', voiceOn);
 
   $('bgmVol').value = bgmLevel;
   $('bgmVolLbl').textContent = `${bgmLevel}단계`;
-  $('bgmB').textContent = bgmOn ? '🎵 배경음악 켜짐' : '🔇 배경음악 끔';
-  $('bgmB').classList.toggle('off', !bgmOn);
+  $('bgmBLbl').textContent = bgmOn ? '배경음악 켜짐' : '배경음악 끔';
+  $('bgmB').classList.toggle('lit-peach', bgmOn);
+  $('bgmItem').classList.toggle('lit-peach', bgmOn);
+
   updateBgmVolume();
 }
 
@@ -1367,7 +1741,8 @@ $('bgmUp').onclick = () => {
 $('mirrorB').onclick = () => {
   mirrorOn = !mirrorOn;
   stage.classList.toggle('mirror', mirrorOn);
-  $('mirrorB').textContent = mirrorOn ? '🪞 반전 켜짐' : '🪞 좌우 반전';
+  $('mirrorB').classList.toggle('lit', mirrorOn);
+  $('mirrorLbl').textContent = mirrorOn ? '반전 켜짐' : '좌우 반전';
 };
 
 $('openGuide').onclick = () => {
@@ -1404,7 +1779,6 @@ function setup() {
   cv.width = W;
   cv.height = H;
 
-  // 젓가락 끝단 3개씩 총 6개 작은 점 마커를 놓치지 않도록 480px 기준 해상도 사용
   FW = 480;
   FH = Math.max(180, Math.round(480 * vh / vw));
   wk.width = FW;
@@ -1455,7 +1829,7 @@ function cls(r, g, b) {
   if (h >= 261 && h <= 338 && b > 80) return 'purple';
 }
 
-// [첨부 젓가락 특화 알고리즘] 양쪽 젓가락 끝단 3개씩 총 6개의 검은 점 마커 검출 및 거리 환산
+// 양쪽 젓가락 끝단 3개씩 총 6개의 검은 점 마커 검출 및 거리 환산
 function detectSixDotChopsticks(d) {
   if (!hand) {
     openSpanHistory.length = 0;
@@ -1471,7 +1845,6 @@ function detectSixDotChopsticks(d) {
   const midTip = hand[12];
   const ringTip = hand[16];
 
-  // 손가락 파지 중심과 젓가락이 뻗어 나가는 방향 벡터
   const gripX = thumbTip.x * 0.34 + indexTip.x * 0.36 + midTip.x * 0.20 + ringTip.x * 0.10;
   const gripY = thumbTip.y * 0.34 + indexTip.y * 0.36 + midTip.y * 0.20 + ringTip.y * 0.10;
 
@@ -1483,7 +1856,6 @@ function detectSixDotChopsticks(d) {
   const perpX = -dirY;
   const perpY = dirX;
 
-  // 젓가락 끝단(6개 점이 찍힌 부위) 탐색 ROI 설정: 손가락 끝 앞쪽부터 젓가락 끝까지
   const tipZoneCenterX = gripX + dirX * (palmLen * 1.15);
   const tipZoneCenterY = gripY + dirY * (palmLen * 1.15);
   const searchRadiusNorm = Math.min(0.46, palmLen * 1.35);
@@ -1493,7 +1865,6 @@ function detectSixDotChopsticks(d) {
   const roiMinY = Math.max(4, Math.floor((tipZoneCenterY - searchRadiusNorm) * FH));
   const roiMaxY = Math.min(FH - 5, Math.ceil((tipZoneCenterY + searchRadiusNorm) * FH));
 
-  // ROI 내부의 밝기(lumBuf) 및 채도(satBuf) 계산 (밝은 젓가락 몸체 위의 어두운 점 추출용)
   for (let y = roiMinY - 3; y <= roiMaxY + 3; y++) {
     const row = y * FW;
     for (let x = roiMinX - 3; x <= roiMaxX + 3; x++) {
@@ -1510,7 +1881,6 @@ function detectSixDotChopsticks(d) {
   dotVisited.fill(0);
   const darkDotCandidates = [];
 
-  // 로컬 주변(반경 3px 링)보다 뚜렷하게 어둡고 무채색인 작은 점(Blob) 탐색
   for (let y = roiMinY; y <= roiMaxY; y++) {
     const row = y * FW;
     for (let x = roiMinX; x <= roiMaxX; x++) {
@@ -1518,10 +1888,8 @@ function detectSixDotChopsticks(d) {
       if (mask[idx] || dotVisited[idx]) continue;
 
       const cLum = lumBuf[idx];
-      // 검은 점 마커는 주변 밝은 아이보리 젓가락 표면보다 훨씬 어둡고 채도가 낮음
       if (cLum > 135 || satBuf[idx] > 75) continue;
 
-      // 주변 8방향(반경 3px) 링의 평균 밝기와 비교 -> 밝은 젓가락 몸체 위에 찍힌 점인지 검증
       const ringLum = (
         lumBuf[idx - 3] + lumBuf[idx + 3] +
         lumBuf[idx - 3 * FW] + lumBuf[idx + 3 * FW] +
@@ -1530,10 +1898,8 @@ function detectSixDotChopsticks(d) {
       ) >> 3;
 
       const contrast = ringLum - cLum;
-      // 주변 밝은 표면(ringLum >= 120) 대비 최소 32 이상 어두운 작은 점만 후보로 채택
       if (ringLum < 115 || contrast < 32) continue;
 
-      // 연결된 작은 점 픽셀 군집화 (BFS, 점 크기는 1~18픽셀 이내)
       let qx = [x], qy = [y];
       dotVisited[idx] = 1;
       let sumX = 0, sumY = 0, sumW = 0, count = 0;
@@ -1546,7 +1912,7 @@ function detectSixDotChopsticks(d) {
         sumY += cy0 * w;
         sumW += w;
         count++;
-        if (count > 24) break; // 너무 큰 어두운 물체는 점이 아님
+        if (count > 24) break;
 
         for (let dy = -1; dy <= 1; dy++) {
           for (let dx = -1; dx <= 1; dx++) {
@@ -1566,7 +1932,6 @@ function detectSixDotChopsticks(d) {
       if (count >= 1 && count <= 22) {
         const cxNorm = (sumX / sumW) / FW;
         const cyNorm = (sumY / sumW) / FH;
-        // 젓가락 진행 방향(along)과 좌우 횡방향(lat) 좌표 투영
         const along = (cxNorm - gripX) * dirX + (cyNorm - gripY) * dirY;
         const lat = (cxNorm - gripX) * perpX + (cyNorm - gripY) * perpY;
         if (along > palmLen * 0.25 && along < palmLen * 2.35 && Math.abs(lat) < palmLen * 0.95) {
@@ -1583,10 +1948,8 @@ function detectSixDotChopsticks(d) {
     }
   }
 
-  // [3개씩 일렬 배열 구조 검증] 같은 젓가락 날 위에 세로(along 방향)로 나란히 찍힌 2~3개 점 군집 찾기
   const buildLinearCollinearGroup = (cands) => {
     if (!cands.length) return [];
-    // 점수 상위 후보 중심으로 동일 횡좌표(lat 차이 <= 0.024)에 있는 세로 일렬 점들 묶기
     cands.sort((a, b) => b.score - a.score);
     let bestGroup = [];
     let bestGroupScore = -1;
@@ -1599,16 +1962,14 @@ function detectSixDotChopsticks(d) {
         const other = cands[j];
         const dLat = Math.abs(other.lat - seed.lat);
         const dAlong = Math.abs(other.along - seed.along);
-        // 같은 젓가락 끝에 찍힌 3개 점은 lat이 거의 같고 along 간격이 촘촘함
         if (dLat <= Math.max(0.014, palmLen * 0.09) && dAlong >= 0.004 && dAlong <= palmLen * 0.42) {
-          // 기존 group 점들과 너무 겹치지 않으면 추가
           if (!group.some(g => dist(g, other) < 0.004)) {
             group.push(other);
           }
         }
       }
       group.sort((a, b) => a.along - b.along);
-      const trimmed = group.slice(0, 3); // 한쪽 젓가락당 최대 3개 점
+      const trimmed = group.slice(0, 3);
       const gScore = trimmed.reduce((acc, p) => acc + p.score, 0) * (trimmed.length === 3 ? 1.8 : (trimmed.length === 2 ? 1.25 : 0.7));
       if (gScore > bestGroupScore) {
         bestGroupScore = gScore;
@@ -1618,8 +1979,6 @@ function detectSixDotChopsticks(d) {
     return bestGroup;
   };
 
-  // 좌측 젓가락 날(lat < 0)과 우측 젓가락 날(lat >= 0) 분리
-  // 단, 젓가락을 완전히 오므렸을 때 두 날이 매우 가까우므로 전체 후보의 중앙 lat 기준으로 좌/우 분배
   let splitLat = 0;
   if (darkDotCandidates.length >= 2) {
     const lats = darkDotCandidates.map(c => c.lat).sort((a, b) => a - b);
@@ -1635,16 +1994,14 @@ function detectSixDotChopsticks(d) {
   const totalDetectedDots = leftGroup.length + rightGroup.length;
   const bothSidesDetected = leftGroup.length >= 1 && rightGroup.length >= 1;
 
-  // 각 3개 점 군집의 무게중심 및 최선단(가장 끝점) 좌표 계산
   const getGroupAnchor = (grp, fallbackSide) => {
     if (grp.length > 0) {
       let sx = 0, sy = 0;
       for (const p of grp) { sx += p.x; sy += p.y; }
       const center = { x: sx / grp.length, y: sy / grp.length };
-      const extremeTip = grp[grp.length - 1]; // 가장 끝쪽 점
+      const extremeTip = grp[grp.length - 1];
       return { center, tip: { x: extremeTip.x, y: extremeTip.y }, count: grp.length };
     }
-    // 일부 프레임에서 가려질 때만 손가락 끝 기하학으로 보완
     const reach = palmLen * 1.35;
     const spreadOffset = fallbackSide * Math.max(0.008, (fingerSpanNorm * 0.22) * palmLen);
     const pt = {
@@ -1680,11 +2037,9 @@ function detectSixDotChopsticks(d) {
   const rCenter = smoothSixDots.rightCenter;
   const mid = { x: (lCenter.x + rCenter.x) * 0.5, y: (lCenter.y + rCenter.y) * 0.5 };
 
-  // 양쪽 3개씩 총 6개 점 그룹 사이의 실제 거리 환산 (픽셀 거리 & 손바닥 크기 정규화 거리)
   const dotDistPx = Math.hypot((lCenter.x - rCenter.x) * W, (lCenter.y - rCenter.y) * H);
   const dotSpanNorm = dist(lCenter, rCenter) / palmLen;
 
-  // 6개 점 양쪽이 모두 잡히면 6개 점 간 거리를 최우선(85%)으로 환산하고, 가려질 때만 손가락 간격 보조 반영
   const effectiveSpan = bothSidesDetected
     ? (dotSpanNorm * 0.85 + fingerSpanNorm * 0.15)
     : (fingerSpanNorm * 0.72 + dotSpanNorm * 0.28);
@@ -1697,9 +2052,6 @@ function detectSixDotChopsticks(d) {
     if (openSpanHistory[i] > maxRecentSpan) maxRecentSpan = openSpanHistory[i];
   }
 
-  // 첨부 사진 2장 비교:
-  // 벌렸을 때(첫번째 사진): 양쪽 3개 점 사이 간격이 넓음 (effectiveSpan >= 0.65)
-  // 오므렸을 때(두번째 사진): 양쪽 3개 점이 거의 맞닿을 정도로 가까움 (effectiveSpan <= 0.34)
   const closedThreshold = 0.28;
   const openThreshold = 0.78;
   const openness = Math.max(0, Math.min(1, (effectiveSpan - closedThreshold) / (openThreshold - closedThreshold)));
@@ -1756,7 +2108,6 @@ function scan(d) {
     purple: { n: 0, x: 0, y: 0 }
   };
 
-  // 목표 음식 색상 면적(픽셀 수 n) 정밀 집계 (2픽셀 간격 샘플링 후 4배 면적 환산으로 고해상도 속도 유지)
   for (let y = 2; y < FH - 2; y += 2) {
     const row = y * FW;
     for (let x = 2; x < FW - 2; x += 2) {
@@ -1819,7 +2170,6 @@ function coach(tip, t) {
     ok.forEach((v, i) => {
       const e = $('c' + (i + 1));
       e.className = v ? 'ok' : '';
-      e.firstChild.textContent = v ? '✅' : '⭕';
     });
     const n = ok.filter(Boolean).length;
     $('pbar').style.width = (n * 25) + '%';
@@ -1852,7 +2202,7 @@ function pickTarget() {
 function showTarget() {
   if (!target) {
     $('hudName').textContent = '음식을 보여주세요';
-    $('hudDot').style.background = '#dee2e6';
+    $('hudDot').style.background = '#cbd5e1';
     return;
   }
   $('hudName').textContent = COL[target][2] + ' 음식';
@@ -1932,7 +2282,7 @@ function drawStar(ctx, x, y, r, rot, color, alpha) {
   ctx.fillStyle = color;
   ctx.fill();
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = '#25304c';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
   ctx.stroke();
   ctx.restore();
 }
@@ -1945,7 +2295,7 @@ function updateAndDrawFireworks() {
       cx.save();
       cx.globalAlpha = Math.max(0, burst.ringAlpha);
       cx.strokeStyle = '#ffd43b';
-      cx.lineWidth = 5;
+      cx.lineWidth = 4;
       cx.beginPath();
       cx.arc(burst.x, burst.y, burst.ringR, 0, Math.PI * 2);
       cx.stroke();
@@ -1972,10 +2322,9 @@ function updateAndDrawFireworks() {
   }
 }
 
-// [성공 판정 처리] 성공 여부와 칭찬 멘트가 완전히 끝난 후(onComplete) 다음 미션으로 진행
 function win(fxPoint) {
   if (!session || phase === 'CELEBRATE' || cool > performance.now()) return;
-  cool = performance.now() + 12000; // 멘트가 끝날 때까지 중복 진입 차단
+  cool = performance.now() + 12000;
   phase = 'CELEBRATE';
   wins++;
   streak++;
@@ -1983,7 +2332,7 @@ function win(fxPoint) {
   const succeededColor = target;
   lastWin = succeededColor;
   $('score').textContent = score;
-  setGauge(100, '🎉 성공! 칭찬 멘트가 끝나면 다음 미션이 나와요');
+  setGauge(100, '성공! 칭찬 멘트가 끝나면 다음 미션이 나와요');
 
   if (fxPoint) {
     spawnStarFirework(fxPoint.x, fxPoint.y);
@@ -1991,31 +2340,30 @@ function win(fxPoint) {
 
   const colorName = succeededColor && COL[succeededColor] ? COL[succeededColor][2] : '목표';
   const winHeadline = streak >= 2
-    ? `${colorName} 음식 성공! (🔥 ${streak}연속!)`
+    ? `${colorName} 음식 성공! (${streak}연속)`
     : `${colorName} 음식 성공!`;
 
   let winSpoken = `${colorName} 음식 성공! 정말 잘했어요!`;
-  let bannerSub = '참 잘했어요! ⭐ +10점';
+  let bannerSub = '참 잘했어요! +10점';
 
   if (streak === 2) {
     winSpoken = `${colorName} 음식 성공! 두 번 연속으로 해냈어요! 정말 잘했어요!`;
-    bannerSub = '🔥 2연속 성공! 최고예요! ⭐ +10점';
+    bannerSub = '2연속 성공! 최고예요! +10점';
   } else if (streak === 3) {
     winSpoken = `${colorName} 음식 성공! 세 번 연속 성공이에요! 젓가락 실력이 쑥쑥 늘고 있어요!`;
-    bannerSub = '🔥 3연속 성공! 젓가락 박사님! ⭐ +10점';
+    bannerSub = '3연속 성공! 젓가락 박사님! +10점';
   } else if (streak === 4) {
     winSpoken = `${colorName} 음식 성공! 네 번 연속이에요! 정말 대단한 젓가락 박사님이네요!`;
-    bannerSub = '🔥 4연속 성공! 멈출 수 없어요! ⭐ +10점';
+    bannerSub = '4연속 성공! 멈출 수 없어요! +10점';
   } else if (streak >= 5) {
     winSpoken = `${colorName} 음식 성공! ${streak}번 연속 성공! 멈출 수 없는 최고 실력이에요!`;
-    bannerSub = `👑 ${streak}연속 대성공! 전설의 젓가락 왕! ⭐ +10점`;
+    bannerSub = `${streak}연속 대성공! 전설의 젓가락 왕! +10점`;
   }
 
   showCallout(succeededColor, bannerSub, winHeadline, true, 0);
 
   if (nextPromptTimer) clearTimeout(nextPromptTimer);
 
-  // 성공 여부 및 칭찬 멘트가 완전히 끝난 뒤 다음 미션으로 전환
   say(winSpoken, 'win', true, () => {
     if (!session || phase !== 'CELEBRATE') return;
     nextPromptTimer = setTimeout(() => {
@@ -2038,7 +2386,7 @@ function renderDetectedPills(visibleKeys) {
   if (sig === lastVisSig) return;
   lastVisSig = sig;
   $('vis').textContent = visibleKeys.length
-    ? `감지된 음식 ${visibleKeys.length}가지 (이 중에서 랜덤 출제!):`
+    ? `감지된 음식 ${visibleKeys.length}가지 (이 중에서 랜덤 출제)`
     : '색깔 음식(빨강·파랑·노랑·초록·보라)을 놓아 주세요';
   const box = $('pills');
   box.innerHTML = '';
@@ -2056,25 +2404,22 @@ function update(t) {
   const { S, tip } = scan(wc.getImageData(0, 0, FW, FH).data);
   if (tip) lastTip = tip;
 
-  // 480x270 버퍼 기준으로 충분한 음식 색상 면적(>= 64px) 확인
   for (const k of KEYS) vis[k] = S[k].n >= 64;
   const visibleKeys = KEYS.filter(k => vis[k]);
   renderDetectedPills(visibleKeys);
 
-  // 6개 점 마커 검출 상태 및 거리 환산 표시 업데이트
-  let dotStatusText = '🔍 젓가락 양쪽 끝 6개 점 마커 탐색 중';
+  let dotStatusText = '젓가락 양쪽 끝 6개 점 마커 탐색 중';
   if (tip) {
-    const stateTag = tip.isPinchedClosed ? '오므림(잡기)' : '벌어짐(열림)';
+    const stateTag = tip.isPinchedClosed ? '오므림·잡기' : '벌어짐·열림';
     dotStatusText = tip.detectedCount > 0
-      ? `⚫ 6점 마커 ${tip.detectedCount}/6개 인식 · 양쪽 거리 ${Math.round(tip.dotDistPx)}px (${stateTag})`
-      : `🥢 젓가락 끝 간격 환산 ${Math.round(tip.dotDistPx)}px (${stateTag})`;
+      ? `6점 마커 ${tip.detectedCount}/6개 인식 · 양쪽 거리 ${Math.round(tip.dotDistPx)}px (${stateTag})`
+      : `젓가락 끝 간격 환산 ${Math.round(tip.dotDistPx)}px (${stateTag})`;
   }
   if (dotStatusText !== lastDotInfoText) {
     lastDotInfoText = dotStatusText;
     $('dotInfo').textContent = dotStatusText;
   }
 
-  // 성공 축하 멘트(CELEBRATE) 진행 중에는 미션을 미리 바꾸지 않음
   if (session && phase !== 'CELEBRATE' && (!target || !vis[target]) && visibleKeys.length > 0 && phase === 'READY') {
     if (pickTarget() && target) {
       announceColorMission(target, false);
@@ -2097,12 +2442,11 @@ function update(t) {
 
   if (session) {
     if (phase === 'CELEBRATE') {
-      setGauge(100, '🎉 성공! 칭찬 멘트가 끝나면 다음 미션이 나와요…');
+      setGauge(100, '성공! 칭찬 멘트가 끝나면 다음 미션이 나와요…');
     } else if (!target || (!food && phase === 'READY')) {
       setGauge(0, '매트 위에 색깔 음식을 놓아 주세요');
     } else if (phase === 'READY') {
       if (food) {
-        // 바닥 매트에 놓여 있을 때의 기준 음식 색상 면적(baseArea) 기록
         baseArea = baseArea ? baseArea * 0.8 + food.n * 0.2 : food.n;
         basePos = basePos
           ? { x: basePos.x * 0.8 + food.x * 0.2, y: basePos.y * 0.8 + food.y * 0.2 }
@@ -2113,7 +2457,6 @@ function update(t) {
         gc++;
         if (gc >= 2) {
           phase = 'GRIP';
-          // 음식을 잡은 순간의 바닥 면적 스냅샷 고정
           baseArea = Math.max(40, baseArea || food.n);
           anchor = basePos ? { x: basePos.x, y: basePos.y } : { x: food.x, y: food.y };
           gripAt = t;
@@ -2127,9 +2470,9 @@ function update(t) {
 
       let readyStatus = `젓가락 끝을 ${COL[target][2]} 음식에 대고 오므려 집어요`;
       if (near && !pinched) {
-        readyStatus = '🤏 좋아요! 이제 위쪽 젓가락을 오므려 집으세요';
+        readyStatus = '좋아요! 이제 위쪽 젓가락을 오므려 집으세요';
       } else if (grippingFood) {
-        readyStatus = '🥢 꽉 집었어요! 위로 살짝 들어 올려요';
+        readyStatus = '꽉 집었어요! 위로 살짝 들어 올려요';
       }
       const proximityBonus = (near && !pinched) ? 25 : 0;
       setGauge(Math.min(100, proximityBonus + gc * 38), readyStatus);
@@ -2146,15 +2489,11 @@ function update(t) {
         lostAt = 0;
         const mountCm = Math.min(120, Math.max(25, +$('mount').value || 55));
 
-        // [화면 내 목표 음식 색상 면적(Area) 기반 들어올리기 환산]
-        // 카메라 쪽으로 들어 올릴수록 화면에 보이는 목표 음식 색상의 면적(food.n)이 기준 면적(baseArea)보다 커짐
         currentAreaRatio = food.n / Math.max(40, baseArea);
         const areaIncreasePct = Math.max(0, (currentAreaRatio - 1) * 100);
-        // 핀홀 카메라 투영 공식 기반 들어올린 높이(cm) 환산: h = H_mount * (1 - 1 / sqrt(Area_now / Area_base))
         const scaleLinear = Math.sqrt(Math.max(0.4, currentAreaRatio));
         const liftedHeightCm = Math.max(0, mountCm * (1 - 1 / scaleLinear));
 
-        // 면적이 14% 이상 증가(높이 약 3.5cm 이상 상승)하면 들어 올린 것으로 판정
         const isAreaLifted = (currentAreaRatio >= 1.14) || (liftedHeightCm >= 3.5);
         const stillHolding = (t - lastNear < 1800) && (!tip || tip.openness < 0.72);
 
@@ -2169,9 +2508,9 @@ function update(t) {
         const areaProgress = Math.min(100, Math.round(((currentAreaRatio - 1) / 0.16) * 85 + lf * 15));
         let gripStatus = `음식 면적 +${Math.round(areaIncreasePct)}% (${liftedHeightCm.toFixed(1)}cm) · 위로 더 들어 올려요`;
         if (tip && tip.openness >= 0.75) {
-          gripStatus = '🤏 젓가락이 벌어졌어요! 다시 꼭 오므려 주세요';
+          gripStatus = '젓가락이 벌어졌어요! 다시 꼭 오므려 주세요';
         } else if (isAreaLifted) {
-          gripStatus = `✨ 면적 +${Math.round(areaIncreasePct)}% 상승! 들어올리기 성공 직전!`;
+          gripStatus = `면적 +${Math.round(areaIncreasePct)}% 상승! 들어올리기 성공 직전!`;
         }
         setGauge(Math.max(15, areaProgress), gripStatus);
 
@@ -2189,7 +2528,7 @@ function update(t) {
   } else {
     const practiceHint = !running
       ? '준비하고 있어요'
-      : (pinched ? '🤏 6점 젓가락 오므림 감지됨! · 게임 시작을 눌러요' : '젓가락 끝을 오므렸다 펴며 연습해 보세요!');
+      : (pinched ? '6점 젓가락 오므림 감지됨 · 게임 시작을 눌러요' : '젓가락 끝을 오므렸다 펴며 연습해 보세요!');
     setGauge(0, practiceHint);
   }
 
@@ -2216,44 +2555,41 @@ function renderCanvas() {
   if (food && target) {
     const fx = food.x * W, fy = food.y * H, fr = Math.max(18, food.r * W * 1.25);
     cx.save();
-    cx.strokeStyle = '#ffffff';
-    cx.lineWidth = 7;
+    cx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    cx.lineWidth = 6;
     cx.beginPath();
     cx.arc(fx, fy, fr, 0, Math.PI * 2);
     cx.stroke();
 
     cx.strokeStyle = COL[target][1];
-    cx.lineWidth = 4;
+    cx.lineWidth = 3.5;
     cx.beginPath();
     cx.arc(fx, fy, fr, 0, Math.PI * 2);
     cx.stroke();
 
-    // GRIP 상태에서 음식 색상 면적 증가율 실시간 뱃지 표출
     if (session && phase === 'GRIP' && areaRatio > 1.02) {
       const pctTxt = `면적 +${Math.round((areaRatio - 1) * 100)}%`;
-      cx.font = 'bold 14px "Jua", sans-serif';
-      const tw = cx.measureText(pctTxt).width + 14;
-      cx.fillStyle = 'rgba(37, 48, 76, 0.85)';
+      cx.font = '600 13px "Plus Jakarta Sans", "Noto Sans KR", sans-serif';
+      const tw = cx.measureText(pctTxt).width + 16;
+      cx.fillStyle = 'rgba(255, 255, 255, 0.82)';
       cx.beginPath();
       cx.roundRect(fx - tw / 2, fy - fr - 26, tw, 22, 11);
       cx.fill();
-      cx.fillStyle = '#ffd43b';
+      cx.fillStyle = '#222938';
       cx.textAlign = 'center';
-      cx.fillText(pctTxt, fx, fy - fr - 10);
+      cx.fillText(pctTxt, fx, fy - fr - 11);
     }
     cx.restore();
   }
 
-  // [6개 점 마커 및 양쪽 군집 거리 시각화]
   if (leftCenter && rightCenter) {
     const ax = leftCenter.x * W, ay = leftCenter.y * H;
     const bx = rightCenter.x * W, by = rightCenter.y * H;
     const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
     cx.save();
 
-    // 왼쪽 3개 점 연결선 & 개별 마커 표시
     if (leftDots.length >= 2) {
-      cx.strokeStyle = '#4aa3ff';
+      cx.strokeStyle = '#6ea8fe';
       cx.lineWidth = 2.5;
       cx.beginPath();
       leftDots.forEach((p, idx) => {
@@ -2272,9 +2608,8 @@ function renderCanvas() {
       cx.stroke();
     }
 
-    // 오른쪽 3개 점 연결선 & 개별 마커 표시
     if (rightDots.length >= 2) {
-      cx.strokeStyle = '#ff6b6b';
+      cx.strokeStyle = '#ff8787';
       cx.lineWidth = 2.5;
       cx.beginPath();
       rightDots.forEach((p, idx) => {
@@ -2293,9 +2628,8 @@ function renderCanvas() {
       cx.stroke();
     }
 
-    // 양쪽 3개 점 군집 사이의 거리 브릿지 라인
-    cx.strokeStyle = isClosed ? '#38d9a9' : '#ffd43b';
-    cx.lineWidth = isClosed ? 5 : 3;
+    cx.strokeStyle = isClosed ? '#38d9a9' : 'rgba(255, 255, 255, 0.88)';
+    cx.lineWidth = isClosed ? 4.5 : 2.5;
     cx.setLineDash(isClosed ? [] : [4, 3]);
     cx.beginPath();
     cx.moveTo(ax, ay);
@@ -2303,34 +2637,32 @@ function renderCanvas() {
     cx.stroke();
     cx.setLineDash([]);
 
-    // 양쪽 군집 중심 포인트
     for (const [px, py] of [[ax, ay], [bx, by]]) {
-      cx.fillStyle = isClosed ? '#20c997' : '#ffffff';
-      cx.strokeStyle = '#25304c';
-      cx.lineWidth = 2.5;
+      cx.fillStyle = isClosed ? '#38d9a9' : '#ffffff';
+      cx.strokeStyle = 'rgba(34, 41, 56, 0.7)';
+      cx.lineWidth = 2;
       cx.beginPath();
-      cx.arc(px, py, 6, 0, Math.PI * 2);
+      cx.arc(px, py, 5.5, 0, Math.PI * 2);
       cx.fill();
       cx.stroke();
     }
 
-    // 중앙 집게 포인터 및 거리(px) 라벨
-    cx.fillStyle = (near && isClosed) ? '#38d9a9' : (isClosed ? '#63e6be' : '#ffd43b');
-    cx.strokeStyle = '#25304c';
-    cx.lineWidth = 3;
+    cx.fillStyle = (near && isClosed) ? '#38d9a9' : (isClosed ? '#63e6be' : 'rgba(255, 255, 255, 0.92)');
+    cx.strokeStyle = 'rgba(34, 41, 56, 0.75)';
+    cx.lineWidth = 2.5;
     cx.beginPath();
-    cx.arc(mx, my, (near && isClosed) ? 11 : 7.5, 0, Math.PI * 2);
+    cx.arc(mx, my, (near && isClosed) ? 10.5 : 7, 0, Math.PI * 2);
     cx.fill();
     cx.stroke();
 
     if (dotDistPx > 0) {
       const distLabel = `${Math.round(dotDistPx)}px`;
-      cx.font = 'bold 12px "Jua", sans-serif';
-      cx.fillStyle = 'rgba(37, 48, 76, 0.82)';
+      cx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+      cx.fillStyle = 'rgba(255, 255, 255, 0.82)';
       cx.beginPath();
       cx.roundRect(mx - 22, my + 13, 44, 18, 9);
       cx.fill();
-      cx.fillStyle = isClosed ? '#63e6be' : '#ffd43b';
+      cx.fillStyle = isClosed ? '#0ca678' : '#222938';
       cx.textAlign = 'center';
       cx.fillText(distLabel, mx, my + 26);
     }
@@ -2340,14 +2672,14 @@ function renderCanvas() {
 
   if (hand) {
     cx.save();
-    cx.fillStyle = '#ffd43b';
-    cx.strokeStyle = '#25304c';
+    cx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    cx.strokeStyle = 'rgba(74, 163, 255, 0.85)';
     cx.lineWidth = 1.5;
     cx.beginPath();
     for (let i = 0; i < hand.length; i++) {
       const px = hand[i].x * W, py = hand[i].y * H;
-      cx.moveTo(px + 3.5, py);
-      cx.arc(px, py, 3.5, 0, Math.PI * 2);
+      cx.moveTo(px + 3.2, py);
+      cx.arc(px, py, 3.2, 0, Math.PI * 2);
     }
     cx.fill();
     cx.stroke();
@@ -2424,6 +2756,8 @@ function begin() {
   resetRound();
   pickTarget();
   $('play').disabled = true;
+  $('play').classList.add('running-lit');
+  $('playLbl').textContent = '놀이 진행 중…';
 
   startBgm();
   announceColorMission(target, true);
@@ -2438,10 +2772,12 @@ function finish() {
   if (nextPromptTimer) clearTimeout(nextPromptTimer);
   if (speechFallbackTimer) clearTimeout(speechFallbackTimer);
   $('play').disabled = false;
+  $('play').classList.remove('running-lit');
+  $('playLbl').textContent = '게임 시작!';
   $('time').textContent = fmt(dur);
   $('tchip').classList.remove('urgent');
   const st = Math.min(5, Math.max(1, wins));
-  $('stars').textContent = '⭐'.repeat(wins ? st : 0) + '☆'.repeat(5 - (wins ? st : 0));
+  $('stars').textContent = '★'.repeat(wins ? st : 0) + '☆'.repeat(5 - (wins ? st : 0));
   $('res').textContent = '성공 ' + wins + '번 · 총 ' + score + '점!';
   $('end').classList.add('show');
   say(`아쉽게도 시간이 다 되었어요! 오늘 모두 ${wins}번 성공해서 총 ${score}점을 획득했어요! 정말 대단해요!`, 'end', true);
@@ -2459,7 +2795,7 @@ async function initAI() {
   $('retry').disabled = true;
   try {
     let vision, err;
-    msg('토끼 선생님 콕콕이가 준비하고 있어요… 🐰');
+    msg('토끼 선생님 콕콕이가 준비하고 있어요…');
     for (const wasmUrl of WASM_URLS) {
       try {
         vision = await Promise.race([
@@ -2526,6 +2862,8 @@ $('start').onclick = async () => {
     setup();
     stage.classList.add('on');
     camBox.classList.add('active');
+    $('start').classList.add('lit');
+    $('startLbl').textContent = '카메라 작동 중';
     showTarget();
     requestAnimationFrame(loop);
     initAI();
@@ -2535,6 +2873,8 @@ $('start').onclick = async () => {
     stream?.getTracks().forEach(t => t.stop());
     stream = null;
     $('start').disabled = false;
+    $('start').classList.remove('lit');
+    $('startLbl').textContent = '카메라 켜기';
   }
 };
 
@@ -2557,13 +2897,17 @@ $('stop').onclick = () => {
   stage.classList.remove('on');
   camBox.classList.remove('active');
   $('start').disabled = false;
+  $('start').classList.remove('lit');
+  $('startLbl').textContent = '카메라 켜기';
   $('play').disabled = true;
+  $('play').classList.remove('running-lit');
+  $('playLbl').textContent = '게임 시작!';
   $('end').classList.remove('show');
   $('tchip').classList.remove('urgent');
   $('pills').innerHTML = '';
   cx.clearRect(0, 0, W, H);
   speechSynthesis?.cancel();
-  msg('카메라를 껐어요. 오늘 정말 잘했어, 다음에 또 만나요! 👋');
+  msg('카메라를 껐어요. 오늘 정말 잘했어, 다음에 또 만나요!');
 };
 
 syncVolumeUI();
